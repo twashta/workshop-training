@@ -50,6 +50,7 @@ The site updates by itself a few minutes later. Every version is kept under **Hi
 - **Anyone can see this repository and the site.** Add nothing that you would not show a stranger: no customer names, prices, phone numbers or photos of customer work.
 - Never add installers, passwords, supplier user codes or customer files.
 - Write in your own words, and link to manuals instead of copying their text or pictures.
+- Use only voices, music and pictures whose licence allows public use. The voice in the Cutmachine video is Kokoro, which is free to use (Apache 2.0). The voices built into a Mac are for personal use only.
 - When you check a fact, update the date beside it.
 
 ## How far to trust it

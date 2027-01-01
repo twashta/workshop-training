@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Cutmachine crash course</title>
-<meta name="claude:search" content="A training course for the Cutmachine (BestServices, MoshiDraw) laser cutting software used for phone films and skins. It has a captioned video, a working simulator of the program and the machine with six guided lessons, a step by step guide with fixes for common errors, and a searchable list of every setting. Blue and white, with a red accent. Also known as an instruction manual or operator tutorial.">
+<meta name="claude:search" content="A training course for the Cutmachine (BestServices, MoshiDraw) laser cutting software used for phone films and skins. It has a narrated video, a working simulator of the program and the machine with six guided lessons, a step by step guide with fixes for common errors, and a searchable list of every setting. Blue and white, with a red accent. Also known as an instruction manual or operator tutorial.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
@@ -55,9 +55,9 @@ footer{border-top:1px solid var(--line);color:var(--soft)}
     <div><h1>Cutmachine crash course</h1>
       <p>Watch the video, practise on the simulator, then make your first real cut. On your computer the program is called <b>BestServices</b>.</p>
       <div class="btns"><a class="btn w" href="#practice">Open the simulator</a><a class="btn" href="#all-settings">Look up a setting</a></div></div>
-    <div><video id="film" controls preload="metadata" playsinline poster="poster.jpg" src="crash-course.mp4"></video><small id="flen">With captions, no sound.</small></div>
+    <div><video id="film" controls preload="metadata" playsinline poster="poster.jpg" src="crash-course.mp4"></video><small id="flen">With a computer voice and captions.</small></div>
     <div class="parts" id="parts" role="group" aria-label="Jump to a part of the video"></div>
-    <details class="script"><summary>Read the captions</summary><div id="script"></div></details>
+    <details class="script"><summary>Read what the video says</summary><div id="script"></div></details>
   </div></div>
 
   <div class="band stop"><div class="in1">
@@ -186,6 +186,7 @@ footer{border-top:1px solid var(--line);color:var(--soft)}
   <article class="g" id="sources"><h2>What this course is based on</h2><div>
     <ul>
       <li><b>Your installer.</b> It was unpacked and read, but not run. All labels come from its English file, meanings were checked against its Chinese file, and factory values come from moshi.ini. The main program is version 23.8.10.232 by Moshisoft. Its code is locked, so nothing was read from inside it.</li>
+      <li><b>The voice in the video.</b> <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, a free computer voice under the Apache 2.0 licence.</li>
       <li><b>The developer's manual.</b> <a href="https://www-optica.inaoep.mx/~carlost/carlost/corte_laser/Moshidraw_EN.pdf">MoshiDraw 2014, in English</a>, for window layouts, shortcuts and file types. Your version is newer, so some details may have changed.</li>
       <li><b>Safety.</b> <a href="https://ehs.mit.edu/?p=385">MIT laser cutter safety</a> and <a href="https://ats.emory.edu/_includes/documents/Emory%20TechLab%20Prohibited%20Laser%20Cutter%20Materials.pdf">Emory's list of prohibited materials</a>, which also warns about sticky-backed films. The water and emergency stop advice is general good practice.</li>
       <li><b>Not checked:</b> the real program and your real machine. Where they differ from this course, trust your supplier's instructions.</li>
@@ -274,7 +275,7 @@ footer{border-top:1px solid var(--line);color:var(--soft)}
     const t = !views.includes(h) && h && $(h); t ? t.scrollIntoView() : scrollTo(0, 0);
   };
   addEventListener('hashchange', route); route();
-  const showLength = () => { const s = Math.round(film.duration); if (s) $('flen').textContent = `${Math.floor(s / 60)} min ${s % 60} s, with captions, no sound.`; };
+  const showLength = () => { const s = Math.round(film.duration); if (s) $('flen').textContent = `${Math.floor(s / 60)} min ${s % 60} s, with a computer voice and captions.`; };
   film.addEventListener('loadedmetadata', showLength); showLength();
 
   const hot = window.claude?.hot;
