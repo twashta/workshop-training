@@ -32,15 +32,15 @@ const hhmm = s => { const m = Math.round(s / 60); return m >= 60 ? `${Math.floor
   const fill = i => k => $('beat').children[i].style.setProperty('--k', k);
   async function layer() {
     if (s.busy) return; s.busy = true; if (s.n >= W.length) s.n = 0; [0, 1, 2, 3].forEach(i => fill(i)(0));
-    s.light = 1; draw(); tell(0, 'UV light shines up through the screen. Where the screen is clear, one thin layer of resin turns solid.'); await pause(2800, fill(0));
-    s.light = 0; s.n++; s.lift = -T; draw(); tell(1, 'The light goes off. The layer finishes hardening and the resin settles.'); await pause(1000, fill(1));
-    tell(2, 'The plate lifts 6 mm. The layer peels off the clear film. You may hear a soft pop.'); await pause(1500, k => { fill(2)(k); const e = ease(k); s.lift = -T + 58 * e; s.bow = k < .28 ? k / .28 * 9 : Math.max(0, 9 * Math.cos((k - .28) * 30) * (1 - (k - .28) * 2.4)); draw(); }); s.bow = 0;
-    tell(3, 'The plate goes back down, one layer higher than before. Fresh resin flows underneath.'); await pause(1500, k => { fill(3)(k); s.lift = 51 * (1 - ease(k)); draw(); });
+    s.light = 1; draw(); tell(0, 'Light on: one thin layer turns solid.'); await pause(2800, fill(0));
+    s.light = 0; s.n++; s.lift = -T; draw(); tell(1, 'Light off: the resin settles.'); await pause(1000, fill(1));
+    tell(2, 'The plate lifts. The layer peels off with a soft pop.'); await pause(1500, k => { fill(2)(k); const e = ease(k); s.lift = -T + 58 * e; s.bow = k < .28 ? k / .28 * 9 : Math.max(0, 9 * Math.cos((k - .28) * 30) * (1 - (k - .28) * 2.4)); draw(); }); s.bow = 0;
+    tell(3, 'The plate comes down. Fresh resin flows under it.'); await pause(1500, k => { fill(3)(k); s.lift = 51 * (1 - ease(k)); draw(); });
     s.lift = 0; s.busy = false; draw();
-    if (s.n >= W.length) { s.run = false; $('run').textContent = 'Keep printing'; tell(-1, 'Finished. The part hangs upside down from the plate, still wet with resin.'); } else if (!s.run) tell(-1, 'One layer done. A part 50 mm tall needs 1,000 of them.');
+    if (s.n >= W.length) { s.run = false; $('run').textContent = 'Keep printing'; tell(-1, 'Finished. The part hangs upside down, still wet.'); } else if (!s.run) tell(-1, 'One layer done. A 50 mm part needs 1,000.');
     if (s.run) layer();
   }
-  $('step1').addEventListener('click', layer); $('run').addEventListener('click', () => { s.run = !s.run; $('run').textContent = s.run ? 'Stop after this layer' : 'Keep printing'; layer(); });
+  $('step1').addEventListener('click', layer); $('run').addEventListener('click', () => { s.run = !s.run; $('run').textContent = s.run ? 'Stop' : 'Keep printing'; layer(); });
   draw();
 }
 
@@ -48,15 +48,15 @@ const hhmm = s => { const m = Math.round(s / 60); return m >= 60 ? `${Math.floor
 {
   const START = { page: 'menu', loose: false, paper: false, home: false, flat: false, pulled: false, tilt: 3.2, y: 150, px: 0, msg: '', bad: false, done: false }; let s = { ...START }, hints = true, busy = false;
   const STEPS = [
-    ['loosen', 'Loosen the four screws on top of the plate, so that it can tilt.'],
-    ['paper', 'Lay the levelling paper flat on the screen.'],
+    ['loosen', 'Loosen the four screws.'],
+    ['paper', 'Lay the paper on the screen.'],
     ['tools', 'On the touchscreen, open Tools.'],
     ['movez', 'Open Move Z.'],
-    ['home', 'Press the house. The plate comes down onto the paper.'],
-    ['tighten', 'Press the plate flat with one hand and tighten all four screws, a little at a time.'],
-    ['pull', 'Pull the paper. It should hardly move, on the left and on the right.'],
-    ['zero', 'Press Z=0 to store this height.'],
-    ['enter', 'Press Enter. The plate goes up by itself.']];
+    ['home', 'Press the house. The plate comes down.'],
+    ['tighten', 'Press the plate flat. Tighten the screws, a little at a time.'],
+    ['pull', 'Pull the paper. It should hardly move.'],
+    ['zero', 'Press Z=0 to store the height.'],
+    ['enter', 'Press Enter. The plate goes up.']];
   /* the next useful step follows from what has been done so far, so the order of harmless steps does not matter */
   const next = () => s.done ? '' : !s.loose && !s.flat ? 'loosen' : !s.paper ? 'paper' : !s.home ? { menu: 'tools', tools: 'movez' }[s.page] || 'home' : !s.flat ? 'tighten' : !s.pulled ? 'pull' : { menu: 'tools', tools: 'movez', movez: 'zero', ask: 'enter' }[s.page];
   const CAN = { loosen: () => !s.loose && !s.flat, paper: () => !s.paper, tools: () => true, movez: () => true, home: () => s.loose && s.paper && !s.home, tighten: () => s.loose && s.home, pull: () => s.flat, zero: () => s.flat && s.pulled, enter: () => true };
@@ -85,8 +85,8 @@ const hhmm = s => { const m = Math.round(s / 60); return m >= 60 ? `${Math.floor
     $('screws').innerHTML = [222, 242, 266, 286].map(x => `<g transform="translate(${x} ${s.loose ? -52 : -47})"><rect x="-3" y="0" width="6" height="${s.loose ? 9 : 4}" fill="#8b959c"/><circle r="6.500" fill="${s.loose ? '#e0162f' : '#c3ccd2'}"/><path d="M-3 0h6" stroke="#333" stroke-width="2" transform="rotate(${s.loose ? 60 : 0})"/></g>`).join('');
     $('sheet').setAttribute('visibility', s.paper ? 'visible' : 'hidden'); $('sheet').setAttribute('transform', `translate(${s.px} 0)`);
     $('touch').innerHTML = PAGES[s.page](); const want = next(), no = STEPS.findIndex(x => x[0] === want);
-    document.querySelectorAll('#level [data-a]').forEach(b => b.classList.toggle('hint', hints && !s.done && !busy && b.dataset.a === want));
-    $('todo').innerHTML = s.done ? '<b>Level.</b> You only repeat this after you move the printer, take off the plate for repair, or see parts come loose.' : hints ? `<b>Step ${no + 1} of ${STEPS.length}.</b> ${STEPS[no][1]}` : `<b>${no} of ${STEPS.length} steps done.</b> What comes next?`;
+    document.querySelectorAll('#tutor [data-a]').forEach(b => b.classList.toggle('hint', hints && !s.done && !busy && b.dataset.a === want));
+    $('todo').innerHTML = s.done ? '<b>Level.</b> Repeat it after you move the printer, or when parts come loose.' : hints ? `<b>Step ${no + 1} of ${STEPS.length}.</b> ${STEPS[no][1]}` : `<b>${no} of ${STEPS.length} steps done.</b> What comes next?`;
     $('lmsg').textContent = s.msg; $('lmsg').className = s.bad ? 'bad' : ''; $('again').hidden = !s.done;
   };
   const move = (k, to, ms) => { const a = s[k]; return pause(ms, t => { s[k] = a + (to - a) * ease(t); $('lift').setAttribute('transform', `translate(0 ${s.y})`); $('tiltg').setAttribute('transform', `rotate(${s.tilt} 254 -26)`); $('sheet').setAttribute('transform', `translate(${s.px} 0)`); }); };
@@ -97,7 +97,7 @@ const hhmm = s => { const m = Math.round(s / 60); return m >= 60 ? `${Math.floor
     home: async () => { s.msg = 'Coming down. Keep your fingers away.'; draw(); await move('y', 330, 1600); await move('tilt', 1.2, 300); s.home = true; s.msg = 'It touches the paper on one side only.'; },
     tighten: async () => { await move('tilt', 0, 350); await move('y', 337, 200); s.loose = false; s.flat = true; s.msg = 'The plate lies flat on the paper.'; },
     pull: async () => { await move('px', -7, 220); await move('px', 0, 220); s.pulled = true; s.msg = 'It hardly moves. The plate is level.'; },
-    zero: async () => { s.page = 'ask'; s.msg = ''; }, enter: async () => { s.page = 'movez'; draw(); await move('y', 150, 1300); s.paper = false; s.done = true; s.msg = 'Next: run the exposure test below, then fit the vat.'; },
+    zero: async () => { s.page = 'ask'; s.msg = ''; }, enter: async () => { s.page = 'movez'; draw(); await move('y', 150, 1300); s.paper = false; s.done = true; s.msg = 'Next: test the light, then fit the vat.'; },
   };
   async function act(a) {
     if (busy) return; s.bad = false; if (s.done) return;
@@ -105,31 +105,25 @@ const hhmm = s => { const m = Math.round(s / 60); return m >= 60 ? `${Math.floor
     if (CAN[a]?.()) { s.msg = ''; busy = true; draw(); await DO[a](); busy = false; return draw(); }
     s.bad = true; s.msg = WRONG[a]?.() || 'That is not needed for levelling.'; draw();
   }
-  $('level').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); });
+  $('tutor').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); });
   $('again').addEventListener('click', () => { s = { ...START }; hints = false; draw(); }); $('hints').addEventListener('click', () => { s = { ...START }; hints = true; draw(); });
   draw();
 }
 
-/* ---------- 3. resin settings ---------- */
-/* Anycubic's own table for the Photon Mono 4, copied on 1 January 2027.
-   [name, layer mm, exposure s, light off s, bottom exposure s, bottom layers]. Lift is 6 mm at 4 mm/s and retract 4 mm/s for all. */
-const RESINS = [
-  ['Standard Resin', .05, 2.8, 1, 30, 5], ['Standard Resin V2', .05, 2.8, 1, 30, 5], ['16K Standard Resin, orange red', .05, 2.5, .5, 60, 8], ['16K Standard Resin, other colours', .05, 2.5, .5, 45, 5],
-  ['Water-Wash Resin 2.0', .05, 2.8, 1, 30, 5], ['Water-Wash ABS-Like Resin 3.0', .05, 2.8, 1, 30, 5], ['ABS-Like Resin 2.0', .05, 2.8, 1, 32, 5], ['ABS-Like Resin 3.0', .05, 2.8, 1, 30, 5], ['ABS-Like Resin Pro 2', .05, 2.8, 1, 30, 5],
-  ['Tough Resin 2.0', .05, 2.8, 1, 30, 5], ['Tough Resin Ultra', .05, 2.8, 1, 30, 5], ['Plant-Based Resin 2.0', .05, 2.8, 1, 30, 5], ['14K Texture Resin', .05, 2.8, 1, 30, 5], ['DLP Craftsman Resin', .05, 2.8, 1, 30, 5], ['BJD Wear-Resistant Resin', .05, 2.5, .5, 35, 5],
-  ['High Speed Resin 2.0', .1, 2.2, 1, 30, 5], ['High Clear Resin', .05, 4.5, 1, 30, 5]];
+/* ---------- 3. resin settings. The numbers are in content.js ---------- */
 {
   $('r-name').innerHTML = RESINS.map((r, i) => `<option value="${i}">${esc(r[0])}</option>`).join(''); $('r-name').value = keep.get('resin', 0);
   const show = () => {
     const [name, layer, exp, off, bexp, bl] = RESINS[+$('r-name').value] || RESINS[0], t = +$('r-t').value, h = +$('r-h').value, cold = t < 20, e = cold ? +(exp * 1.3).toFixed(1) : exp, lift = cold ? 2.8 : 4, n = Math.round(h / layer), move = 6 / lift + 6 / 4, secs = bl * (bexp + off + move) + (n - bl) * (e + off + move);
     keep.set('resin', +$('r-name').value); $('r-to').textContent = t + ' °C'; $('r-ho').textContent = h + ' mm';
     $('r-out').innerHTML = [['Layer Thickness', layer + ' mm'], ['Normal Exposure Time', e + ' s', cold], ['Off Time', off + ' s'], ['Bottom Exposure Time', bexp + ' s'], ['Bottom Layers', bl], ['Z Lift Distance', '6 mm'], ['Z Lift Speed', lift + ' mm/s', cold], ['Z Retract Speed', '4 mm/s'], ['Anti-alias', 1]].map(([k, v, c]) => `<tr${c ? ' class="ch"' : ''}><td>${k}</td><td><b>${v}</b>${c ? ' changed for the cold' : ''}</td></tr>`).join('');
-    $('r-time').textContent = `About ${hhmm(secs)}`; $('r-layers').textContent = `${n.toLocaleString('en-US')} layers. One part or a full plate, the time is the same.`;
-    $('r-cold').textContent = cold ? 'Below 20 °C resin is thick and hardens slowly. Anycubic says to expose 30% longer and lift 30% slower. Warming the room to 20 to 25 °C works better.' : '';
+    $('r-time').textContent = `About ${hhmm(secs)}`; $('r-layers').textContent = `${n.toLocaleString('en-US')} layers. A full plate takes the same time as one part.`;
+    $('r-cold').textContent = cold ? 'Cold resin is thick. Expose 30% longer and lift 30% slower, or better: warm the room to 20 to 25 °C.' : '';
   };
   ['r-name', 'r-t', 'r-h'].forEach(i => $(i).addEventListener('input', show)); show();
+  HOOK.resin = it => { if (it.block.html !== 'finder') return false; $('r-name').value = it.n; show(); $('r-name').closest('.finder').scrollIntoView({ block: 'center' }); return true; };
   $('r-all').innerHTML = RESINS.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${r[1]} mm</td><td>${r[2]} s</td><td>${r[3]} s</td><td>${r[4]} s</td><td>${r[5]}</td></tr>`).join('');
 
-  let best = 0; const test = () => { const a = +$('t-first').value || 0; $('t-o').textContent = a.toFixed(2) + ' s'; $('t-grid').innerHTML = Array.from({ length: 8 }, (_, i) => `<button type="button" data-n="${i}" aria-pressed="${best === i + 1}"><small>Piece ${i + 1}</small>${(a + i * .25).toFixed(2)} s</button>`).join(''); $('t-out').textContent = best ? `Set Normal Exposure Time to ${(a + (best - 1) * .25).toFixed(2)} s for this resin, and write it in our settings list.` : 'Tap the piece that came out best.'; };
+  let best = 0; const test = () => { const a = +$('t-first').value || 0; $('t-o').textContent = a.toFixed(2) + ' s'; $('t-grid').innerHTML = Array.from({ length: 8 }, (_, i) => `<button type="button" data-n="${i}" aria-pressed="${best === i + 1}"><small>Piece ${i + 1}</small>${(a + i * .25).toFixed(2)} s</button>`).join(''); $('t-out').textContent = best ? `Set Normal Exposure Time to ${(a + (best - 1) * .25).toFixed(2)} s, and add it to our settings.` : 'Tap the piece that came out best.'; };
   $('t-first').addEventListener('input', test); $('t-grid').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { best = +b.dataset.n + 1; test(); } }); test();
 }

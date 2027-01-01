@@ -45,4 +45,4 @@ const ART = {
     <path d="M72 266h216a8 8 0 0 1 8 8v78a8 8 0 0 1-8 8H72a8 8 0 0 1-8-8v-78a8 8 0 0 1 8-8z" fill="#2d3439"/><path d="M180 266h108a8 8 0 0 1 8 8v78a8 8 0 0 1-8 8H180z" fill="#21272b"/><path d="M64 274a8 8 0 0 1 8-8h216a8 8 0 0 1 8 8z" fill="#4b555c"/>
     <rect x="144" y="282" width="72" height="50" rx="5" fill="#0c0f11"/><path d="M158 295h44M158 307h44M158 319h44" stroke="#ffd48f" stroke-width="6" stroke-linecap="round"/><path d="M84 344h192" stroke="#ff5a2a" stroke-width="4"/>`,
 };
-const art = (name, attrs = '') => `<svg viewBox="0 0 360 400" aria-hidden="true" ${attrs}>${ART[name] || ''}</svg>`;
+const artOf = (name, attrs = '') => `<svg viewBox="0 0 360 400" aria-hidden="true" ${attrs}>${ART[name] || ''}</svg>`;

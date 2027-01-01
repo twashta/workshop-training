@@ -1,224 +1,46 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Anycubic Photon Mono 4</title>
-<meta name="description" content="Use the Anycubic Photon Mono 4 10K resin printer safely: levelling trainer, resin settings, slicers, washing and curing, fixes, and a library of tools.">
+<meta name="description" content="Picture guide to the Anycubic Photon Mono 4 resin printer: safety, levelling trainer, resin settings, printing, washing, curing and fixes.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/app.css">
 <style>
-#one{width:100%;display:block;max-height:72vh}.lab text{font:700 25px var(--f)}
-#beat{display:grid;grid-template-columns:2.8fr 1.1fr 1.5fr 1.5fr;gap:5px;margin:12px 0 8px}#beat div{--k:0;border-radius:7px;padding:7px 10px;background:linear-gradient(90deg,#1e1300 calc(var(--k)*100%),#1e130026 0);line-height:1.2;font-weight:600;font-size:16px;overflow:hidden}#beat span{display:block;mix-blend-mode:normal}#beat .on{outline:3px solid #1e1300;outline-offset:1px}#beat div span{background:#ffa51f;color:#1e1300;border-radius:5px;padding:1px 7px;width:max-content;max-width:100%}
-.photon .hero #what{min-height:3.1em;margin:8px 0 12px;font-weight:500}
-#tutor{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px 36px;align-items:start;margin-top:8px}#lv{width:100%;display:block;background:#ffa51f;border-radius:12px 12px 0 0}
-#todo{background:#1e1300;color:#fff;padding:14px 18px;margin:0;max-width:none;border-radius:0 0 12px 12px;font-size:19px;min-height:4.3em}#lmsg{min-height:3.1em;margin:10px 0 0;font-weight:600}#lmsg.bad{color:var(--bad)}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}.acts button{min-height:52px;border:2px solid var(--line);border-radius:9px;background:var(--bg);font-weight:600;cursor:pointer;line-height:1.2;padding:6px 10px}
-#touch{background:#0b0e10;color:#fff;border-radius:14px;border:10px solid #2b3237;padding:12px 14px 16px;min-height:236px}#touch>b{display:block;font-size:16px;color:#ffc46b;margin-bottom:10px}#touch p{margin:0 0 12px}#touch button{min-height:50px;border:2px solid #69757d;border-radius:6px;background:#171c1f;color:#fff;font-weight:600;cursor:pointer}#touch div{display:grid;gap:9px}#touch .c2{grid-template-columns:1fr 1fr}#touch .c3{grid-template-columns:repeat(3,1fr)}#touch svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.4;vertical-align:middle}
-.hint{outline:4px solid #ff2a3c!important;outline-offset:2px;animation:hint 1.2s infinite}@keyframes hint{50%{outline-color:#ff2a3c44}}
-.find{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px 52px;align-items:start}.find .in{display:grid;gap:18px}.find td:first-child{width:58%}.ch td{color:var(--bad)}.big{font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1.1;display:block;margin-top:20px}
-#t-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:560px;margin:14px 0}#t-grid button{min-height:64px;border:2px solid var(--line);border-radius:9px;background:none;font-weight:700;font-size:19px;cursor:pointer}#t-grid small{display:block;font-weight:500;font-size:14px;color:var(--soft)}#t-grid [aria-pressed=true]{background:var(--field);border-color:var(--field);color:var(--on)}#t-grid [aria-pressed=true] small{color:inherit}
-details summary{cursor:pointer;font-weight:600;padding:12px 0;color:var(--link)}.scroll{overflow-x:auto}.scroll table{min-width:640px}
-.isl{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 14px;font-weight:600}.isl i{display:inline-block;width:20px;height:20px;border-radius:5px;margin-right:8px;vertical-align:-4px}
-.lib td:first-child{width:34%}
-@media(max-width:900px){#tutor,.find{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.lab text{font-size:31px}#beat div{padding:6px 5px;font-size:15px}#beat div span{padding:1px 4px}}
-</style></head><body class="photon">
-<nav class="top" data-here="photon-mono-4" aria-label="Courses"></nav>
-<header class="band hero"><div class="in1">
-  <div><h1>Anycubic Photon Mono 4</h1>
-    <p>This 10K printer turns liquid resin into very fine parts. It is not hard to use, but the resin needs respect. Read the red box first.</p>
-    <div class="btns"><a class="btn w" href="#level">Practise levelling</a><a class="btn" href="#resin">Find resin settings</a><a class="btn" href="#fix">Fix a problem</a></div></div>
-  <div><svg id="one" viewBox="0 0 760 604" role="img" aria-label="The printer cut open: plate, part, resin, clear film, screen and UV light"></svg>
+#one{width:100%;display:block;max-height:58vh}.lab text{font:700 25px var(--f)}
+#beat{display:grid;grid-template-columns:2.8fr 1.1fr 1.5fr 1.5fr;gap:5px;margin:10px 0 8px}#beat div{--k:0;border-radius:8px;padding:6px 8px;background:linear-gradient(90deg,#1e1300 calc(var(--k)*100%),#1e130026 0);line-height:1.2;font-weight:600;font-size:16px;overflow:hidden}#beat .on{outline:3px solid #1e1300;outline-offset:1px}#beat div span{display:block;background:#ffa51f;color:#1e1300;border-radius:5px;padding:1px 7px;width:max-content;max-width:100%}
+#what{min-height:1.5em;margin:8px 0 12px;font-weight:600;font-size:18px;max-width:none}
+#tutor{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px 36px;align-items:start}#lv{width:100%;display:block;background:#ffa51f;border-radius:16px 16px 0 0}
+#todo{background:#1e1300;color:#fff;padding:14px 18px;margin:0;max-width:none;border-radius:0 0 16px 16px;font-size:20px;min-height:4em}#lmsg{min-height:3em;margin:10px 0 0;font-weight:600}#lmsg.bad{color:var(--bad)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}.acts button{min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600;cursor:pointer;line-height:1.2;padding:6px 10px}
+#touch{background:#0b0e10;color:#fff;border-radius:16px;border:10px solid #2b3237;padding:12px 14px 16px;min-height:236px}#touch>b{display:block;font-size:16px;color:#ffc46b;margin-bottom:10px}#touch p{margin:0 0 12px}#touch button{min-height:50px;border:2px solid #69757d;border-radius:6px;background:#171c1f;color:#fff;font-weight:600;cursor:pointer}#touch div{display:grid;gap:9px}#touch .c2{grid-template-columns:1fr 1fr}#touch .c3{grid-template-columns:repeat(3,1fr)}#touch svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.4;vertical-align:middle}
+#tutor .hint{outline:4px solid #ff2a3c!important;outline-offset:2px;animation:hint 1.2s infinite;font-size:inherit;margin:0}@keyframes hint{50%{outline-color:#ff2a3c44}}
+.finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 52px;align-items:start;max-width:1020px}.finder table,.scroll table{border-collapse:collapse;width:100%}.finder td,.scroll td,.scroll th{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}.finder td b{font-size:19px}.finder .ch td{color:var(--bad)}.huge{display:block;font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1.05}#r-cold{color:var(--bad);font-weight:600;margin:0}
+#t-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:560px;margin:14px 0}#t-grid button{min-height:64px;border:2px solid var(--line);border-radius:12px;background:none;font-weight:700;font-size:19px;cursor:pointer}#t-grid small{display:block;font-weight:500;font-size:14px;color:var(--soft)}#t-grid [aria-pressed=true]{background:var(--field);border-color:var(--field);color:var(--on)}#t-grid [aria-pressed=true] small{color:inherit}
+details summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--link)}.scroll{overflow-x:auto}.scroll table{min-width:640px}
+@media(max-width:900px){#tutor,.finder{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.lab text{font-size:31px}#beat div{padding:5px 4px;font-size:15px}#beat div span{padding:1px 4px}}
+</style></head><body class="photon" data-course="photon-mono-4">
+<header class="hub"><div class="wide"><div class="intro"></div>
+  <div class="demo"><svg id="one" viewBox="0 0 760 604" role="img" aria-label="The printer cut open: plate, part, resin, clear film, screen and UV light"></svg>
     <div id="beat" aria-hidden="true"><div><span>Light</span><span>2.8 s</span></div><div><span>Wait</span><span>1 s</span></div><div><span>Lift</span><span>1.5 s</span></div><div><span>Lower</span><span>1.5 s</span></div></div>
-    <p id="what" aria-live="polite">This is one layer at real speed. Press the button to print it.</p>
-    <div class="btns"><button class="btn w s" type="button" id="step1">Print one layer</button><button class="btn s" type="button" id="run">Keep printing</button></div></div>
-</div></header>
-<div class="toc" role="navigation" aria-label="On this page"></div>
-<main>
-
-<section class="band stop" id="safety" data-toc="Safety"><div class="in1">
-  <h2>Liquid resin is a chemical, not an ink</h2>
-  <ul>
-    <li><b>Never touch it.</b> Wear nitrile gloves, not latex, and safety glasses, from the bottle until the part is cured. Resin can cause a skin allergy.</li>
-    <li><b>On your skin?</b> Wash at once with soap and cool water for 15 minutes. <b>In your eye?</b> Rinse for 15 minutes and get medical help.</li>
-    <li><b>Work in moving air.</b> Use a separate room with a fan to the outside. Not an office, and nowhere near food.</li>
-    <li><b>The washing alcohol burns.</b> Keep it closed and far from flames, heaters and sparks. Never dry a wet part with a hair dryer or heat gun.</li>
-    <li><b>The UV light harms eyes.</b> Keep the cover on. Do not look at the lit screen.</li>
-    <li><b>Nothing goes down the drain.</b> Dirty alcohol, rinse water and resin are chemical waste. Keep them in closed, labelled containers and follow your local rules.</li>
-  </ul></div></section>
-
-<section class="band" id="before" data-toc="Before you start"><div class="in1">
-  <h2>Check the name, then gather your kit</h2>
-  <div class="find"><div>
-    <h3 style="margin-top:0">Is it the Mono 4 or the Mono 4 Ultra?</h3>
-    <p>Read the name on the front. They look alike, but their files and settings are different. This page is for the <b>Mono 4</b>.</p>
-    <table><thead><tr><th></th><th>Mono 4</th><th>Mono 4 Ultra</th></tr></thead><tbody>
-      <tr><td>File</td><td><b>.pm4n</b></td><td>.pm4u</td></tr><tr><td>Send by</td><td><b>USB drive only</b></td><td>USB or Wi-Fi</td></tr><tr><td>Exposure, standard resin</td><td><b>2.8 s</b></td><td>2.6 s</td></tr><tr><td>Lift</td><td><b>6 mm at 4 mm/s</b></td><td>5 mm at 8 mm/s</td></tr>
-    </tbody></table></div>
-    <div><h3 style="margin-top:0">You need</h3><ul>
-      <li><b>Nitrile gloves, glasses and an apron.</b> The gloves in the box will not last long.</li>
-      <li><b>405 nm resin.</b> Start with Anycubic Standard Resin, because its settings are known.</li>
-      <li><b>Alcohol of 95% or more</b> for washing. Only water-wash resin can use water.</li>
-      <li><b>A wash and cure machine,</b> or two lidded tubs and a 405 nm lamp.</li>
-      <li><b>A silicone mat, paper towels,</b> a plastic scraper, a filter and a funnel.</li>
-      <li><b>A lidded waste tub</b> with a label.</li>
-      <li><b>A USB drive smaller than 32 GB,</b> formatted as FAT32.</li>
-    </ul></div></div></div></section>
-
-<section class="band tint" id="level" data-toc="Level the plate"><div class="in1">
-  <h2>Practise levelling the plate</h2>
-  <p>Most failed prints come from a crooked plate. Do it here until you can do it without hints. The vat is off, and the screen protector is on.</p>
-  <div id="tutor"><div><svg id="lv" viewBox="0 0 520 410" role="img" aria-label="Side view of the plate above the screen"></svg><p id="todo" aria-live="polite"></p></div>
-    <div><div class="acts"><button type="button" data-a="loosen">Loosen the four screws</button><button type="button" data-a="paper">Lay down the paper</button><button type="button" data-a="tighten">Press flat and tighten</button><button type="button" data-a="pull">Pull the paper</button></div>
-      <div id="touch"></div><p id="lmsg" aria-live="polite"></p>
-      <div class="btns"><button type="button" class="btn s" id="again" hidden>Try without hints</button><button type="button" class="btn s" id="hints">Start again with hints</button></div></div></div>
-  <h3>Then test the light</h3>
-  <p>Lay white paper on the bare screen. Open Tools, Exposure, choose the first picture and press Next. The same shape should light up evenly. Look at the paper from the side, never into the screen.</p>
-</div></section>
-
-<section class="band" id="print" data-toc="First print"><div class="in1">
-  <h2>From file to finished part</h2>
-  <ol class="steps">
-    <li><b>Copy the file</b>Put <code>TEST.pm4n</code>, or your own file, on the USB drive. Not inside a folder. Leave the drive in for the whole print.</li>
-    <li><b>Gloves and glasses on</b>Check that the clear film in the vat has no holes, dents or cloudy spots.</li>
-    <li><b>Fit the vat and pour</b>Tighten both knobs. Shake the bottle, then pour slowly. Stay below the MAX line, 390 ml.</li>
-    <li class="hot"><b>Cover on, then print</b>Tap Print, choose the file and press the play button.</li>
-    <li><b>Check after 15 minutes</b>Look through the cover as the plate lifts. Something should hang from it.</li>
-    <li><b>Let it drip</b>When it is finished, wait until no more resin drips. Then take off the plate, still level.</li>
-    <li><b>Lift the part off</b>Use the scraper, with the blade pointing away from you.</li>
-    <li><b>Wash for 2 to 4 minutes</b>In alcohol of 95% or more. If it is still sticky, wash again in clean alcohol.</li>
-    <li><b>Dry for 5 to 10 minutes</b>In air, out of the sun. Curing a wet part leaves white marks and cracks.</li>
-    <li><b>Take off the supports</b>It is easiest now, while the part is still a little soft.</li>
-    <li><b>Cure it</b>Small parts 1 to 2 minutes, medium 3 to 5, large 5 to 10. Turn it half way. Too long makes it brittle.</li>
-    <li><b>Clean up</b>Wipe the plate. If the print failed, run <a href="#care">Vat Cleaning</a> before you print again. Close every bottle.</li>
-  </ol></div></section>
-
-<section class="band tint" id="resin" data-toc="Resin settings"><div class="in1">
-  <h2>Settings for your resin</h2>
-  <p>These are Anycubic's numbers for the Mono 4. Type them into the slicer under Resin, Edit.</p>
-  <div class="find"><div class="in">
-    <label class="f" for="r-name"><span>Resin on the bottle</span><select id="r-name"></select></label>
-    <label class="f" for="r-t"><span>Room temperature <output id="r-to"></output></span><input type="range" id="r-t" min="10" max="35" value="24"></label>
-    <label class="f" for="r-h"><span>Height of the part <output id="r-ho"></output></span><input type="range" id="r-h" min="5" max="165" value="50"></label>
-    <p id="r-cold" style="color:var(--bad);font-weight:600;margin:0"></p>
-    <div><span class="big" id="r-time" style="margin-top:0"></span><p id="r-layers" style="margin:6px 0 0"></p></div>
-  </div><div><table><tbody id="r-out"></tbody></table></div></div>
-  <details><summary>Show all 17 resins in one table</summary><div class="scroll"><table><thead><tr><th>Resin</th><th>Layer</th><th>Exposure</th><th>Light off</th><th>Bottom exposure</th><th>Bottom layers</th></tr></thead><tbody id="r-all"></tbody></table></div></details>
-  <h3>Another brand? Run the exposure test</h3>
-  <p>Open the file <code>R_E_R_F</code> from the printer's USB drive in Photon Workshop, set the first exposure and print it. Do not rename it, or it will not work. It makes eight small pieces, and each gets 0.25 s more light than the one before.</p>
-  <label class="f" for="t-first" style="max-width:560px"><span>Exposure of piece 1 <output id="t-o"></output></span><input type="range" id="t-first" min="1" max="4" step="0.25" value="1.5"></label>
+    <p id="what" aria-live="polite">One layer, at real speed.</p>
+    <div class="btns"><button class="btn w" type="button" id="step1">Print one layer</button><button class="btn" type="button" id="run">Keep printing</button></div></div></div></header>
+<main></main>
+<noscript><p style="padding:20px">This site needs JavaScript.</p></noscript>
+<template id="t-trainer"><div id="tutor"><div><svg id="lv" viewBox="0 0 520 410" role="img" aria-label="Side view of the plate above the screen"></svg><p id="todo" aria-live="polite"></p></div>
+  <div><div class="acts"><button type="button" data-a="loosen">Loosen the screws</button><button type="button" data-a="paper">Lay down the paper</button><button type="button" data-a="tighten">Press flat, tighten</button><button type="button" data-a="pull">Pull the paper</button></div>
+    <div id="touch"></div><p id="lmsg" aria-live="polite"></p>
+    <div class="btns"><button type="button" class="btn w" id="again" hidden>Try without hints</button><button type="button" class="btn" id="hints">Start again</button></div></div></div></template>
+<template id="t-finder"><div class="finder"><div class="ctrl">
+    <label for="r-name"><span>Resin on the bottle</span><select id="r-name"></select></label>
+    <label for="r-t"><span>Room temperature <output id="r-to"></output></span><input type="range" id="r-t" min="10" max="35" value="24"></label>
+    <label for="r-h"><span>Height of the part <output id="r-ho"></output></span><input type="range" id="r-h" min="5" max="165" value="50"></label>
+    <p id="r-cold"></p><div><span class="huge" id="r-time"></span><p class="soft" id="r-layers" style="margin:6px 0 0"></p></div></div>
+  <table><tbody id="r-out"></tbody></table></div>
+  <details><summary>All 17 resins in one table</summary><div class="scroll"><table><thead><tr><th>Resin</th><th>Layer</th><th>Exposure</th><th>Light off</th><th>Bottom exposure</th><th>Bottom layers</th></tr></thead><tbody id="r-all"></tbody></table></div></details></template>
+<template id="t-rerf"><p>Print the file <code>R_E_R_F</code> from the printer’s USB drive. It makes eight pieces, each with 0.25 s more light. Do not rename the file.</p>
+  <div class="ctrl" style="max-width:560px"><label for="t-first"><span>First exposure in the slicer <output id="t-o"></output></span><input type="range" id="t-first" min="1" max="4" step="0.25" value="1.5"></label></div>
   <div id="t-grid"></div><p id="t-out" style="font-weight:600"></p>
-  <p>Choose the piece whose <b>small holes are open</b> and whose <b>thin pins still stand</b>. Closed holes mean too much light. Missing pins mean too little.</p>
-</div></section>
-
-<section class="band" id="slicer" data-toc="Slicers"><div class="in1">
-  <h2>Prepare the model</h2>
-  <p>Start with Photon Workshop. It is free, and it already knows the printer and the resins.</p>
-  <ol class="steps">
-    <li><b>Add the printer</b>Machine, Add printer, <b style="display:inline;font-size:inherit">Anycubic Photon Mono 4</b>. Choosing the wrong one is the usual cause of a file error.</li>
-    <li><b>Choose the resin</b>Then compare its values with the table above.</li>
-    <li><b>Import and tilt</b>Turn the part 10 to 45°. Flat parts pull hard on the film and stick to it.</li>
-    <li><b>Hollow thick parts</b>Use walls of 2 mm or more, and punch two drain holes close to the plate. Without holes, trapped resin splits the part later.</li>
-    <li><b>Add supports</b>Start with Medium. Put them on the side that nobody sees.</li>
-    <li><b>Slice, then check islands</b>Use Check Islands and drag through the layers. Every red area needs a support.</li>
-    <li><b>Save, then copy</b>Save to the computer first, then copy to the USB drive and eject it. Use up to 15 plain letters or numbers for the name.</li>
-  </ol>
-  <p class="isl" style="margin-top:20px"><span><i style="background:#22a559"></i>Green: held up</span><span><i style="background:#f2c40f"></i>Yellow: overhang, look closer</span><span><i style="background:#e0162f"></i>Red: floating, add support</span></p>
-  <h3>Which slicer?</h3>
-  <table class="stack"><thead><tr><th>Program</th><th>Cost</th><th>Works with the Mono 4?</th><th>Choose it for</th></tr></thead><tbody>
-    <tr><td><b><a href="https://wiki.anycubic.com/en/software-and-app">Anycubic Photon Workshop</a></b> 4.3</td><td>Free</td><td class="yes">Yes, official</td><td>Your first months. Windows and Mac.</td></tr>
-    <tr><td><b><a href="https://mango3d.io">Lychee Slicer</a></b></td><td>Free with adverts, or paid</td><td class="yes">Yes, since 7.1</td><td>Better supports. Its list calls the printer "Photon Mono M4".</td></tr>
-    <tr><td><b><a href="https://www.chitubox.com">CHITUBOX Basic</a></b></td><td>Free</td><td class="may">Users say so</td><td>People who know it already. Check that it saves a .pm4n file.</td></tr>
-    <tr><td><b><a href="https://github.com/sn4k3/UVtools">UVtools</a></b> 7.2</td><td>Free, open source</td><td class="yes">Yes, opens .pm4n</td><td>Not a slicer. It checks a finished file for islands and trapped resin, and can repair it.</td></tr>
-    <tr><td><b><a href="https://github.com/sn4k3/UVtools/wiki/Setup-PrusaSlicer">PrusaSlicer with UVtools</a></b></td><td>Free, open source</td><td class="yes">Yes, profile included</td><td>People who prefer PrusaSlicer. It takes more steps.</td></tr>
-    <tr><td><b><a href="https://encrust.app">Encrust</a></b> 0.12</td><td>Free, open source</td><td class="may">Listed, not yet proven</td><td>Curious people. It is only three months old.</td></tr>
-  </tbody></table>
-  <p class="note" style="margin-top:12px">Anycubic's manual says to close the antivirus before you install. Do not. Download the program only from the official page, and if the antivirus objects, stop and ask.</p>
-</div></section>
-
-<section class="band tint"><div class="in1">
-  <article class="g" id="fix" data-toc="Fix it"><h2>Problems and fixes</h2><div>
-    <p>Change one thing at a time, and print Anycubic's <code>TEST.pm4n</code> to tell a printer fault from a model fault.</p>
-    <table class="stack"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
-      <tr><td><b>Nothing on the plate</b></td><td>Run Vat Cleaning, because the layer is stuck to the film. Level again. Then raise Bottom Exposure Time step by step. If even <code>TEST.pm4n</code> fails, Anycubic suggests 80 s.</td></tr>
-      <tr><td><b>Only the base printed</b></td><td>Raise Normal Exposure Time a little, and add more or thicker supports.</td></tr>
-      <tr><td><b>Layers split apart</b></td><td>Tighten the plate and the vat. Replace a loose or worn film. Lift more slowly. Hollow parts need drain holes.</td></tr>
-      <tr><td><b>Lines at the same height every time</b></td><td>Clean and grease the upright screw. Lower the lift speed.</td></tr>
-      <tr><td><b>Small holes closed, bits floating in the vat</b></td><td>Too much light. Lower Normal Exposure Time and filter the resin.</td></tr>
-      <tr><td><b>Supports tear the surface</b></td><td>Lower the exposure a little. Make the support tips thinner and less deep.</td></tr>
-      <tr><td><b>White marks after curing</b></td><td>The alcohol was weak or dirty, or the part was still wet. Use 95% or more and dry it fully.</td></tr>
-      <tr><td><b>Still sticky after curing</b></td><td>Gloves on. Wash again in clean alcohol, dry it, then cure longer.</td></tr>
-      <tr><td><b>It fails only in winter</b></td><td>Warm the room and the bottle to 20 to 25 °C.</td></tr>
-      <tr><td><b>"File format error!"</b></td><td>The slicer was set to another printer. Choose the Photon Mono 4 and slice again. The file must end in .pm4n.</td></tr>
-      <tr><td><b>"Failed to open file!"</b></td><td>The copy is damaged. Copy it again, and eject the drive before you pull it out.</td></tr>
-      <tr><td><b>"U disk has been removed!"</b></td><td>The drive came loose during the print. Stop, push it in and start again.</td></tr>
-      <tr><td><b>The printer does not see the drive</b></td><td>Use a smaller drive, formatted as FAT32. Keep files out of folders, with short plain names.</td></tr>
-      <tr><td><b>A dark screen, or fine upright lines on parts</b></td><td>Update the firmware from <a href="https://wiki.anycubic.com/en/resin-3d-printer/photon-mono-4">Anycubic's Mono 4 page</a>. Afterwards set Z=0 again.</td></tr>
-      <tr><td><b>The plate does not stop at the bottom</b></td><td>Switch off at once, before it hits the screen. Then follow the <a href="https://wiki.anycubic.com/en/resin-3d-printer/photon-mono-4/z-axis-limit-switch-not-working-properly-guide">limit switch guide</a>.</td></tr>
-    </tbody></table></div></article>
-
-  <article class="g" id="care" data-toc="Look after it"><h2>Look after it</h2><div><table class="stack"><thead><tr><th>When</th><th>What to do</th></tr></thead><tbody>
-    <tr><td><b>After a failed print</b></td><td>Take off the plate. Open Tools, Vat Cleaning, 30 s. It hardens a thin sheet that picks up every loose bit. Peel it off with the plastic scraper, never with metal.</td></tr>
-    <tr><td><b>After every print</b></td><td>Wipe the plate with alcohol. Look for resin on the screen protector. If it has hardened there, replace the protector.</td></tr>
-    <tr><td><b>Not printing for 2 days</b></td><td>Filter the resin back into its bottle and close it. Keep it dark and cool. Never pour used resin into a fresh bottle.</td></tr>
-    <tr><td><b>Every 3 months</b></td><td>Wipe the upright screw with a dry, lint-free cloth and add a little grease. No oil, alcohol or water: oil runs down into the motor.</td></tr>
-    <tr><td><b>When Status says "To be replaced"</b></td><td>Fit a new film: 16 screws on the vat, 2.5 mm key. Then press reset on the Status page. <a href="https://wiki.anycubic.com/en/resin-3d-printer/photon-mono-4/release-film-replacement">Pictures</a>.</td></tr>
-    <tr><td><b>At the first hole or cut in the film</b></td><td>Stop using the vat. Resin that leaks through hardens on the screen and ruins it.</td></tr>
-    <tr><td><b>After about 30 parts</b></td><td>Change the washing alcohol. Let the old alcohol settle overnight, pour off the clear part to reuse, and harden the sludge in sunlight before you bin it.</td></tr>
-  </tbody></table></div></article>
-</div></section>
-
-<section class="band" id="library" data-toc="Library"><div class="in1">
-  <h2>Library: manuals, tools and repositories</h2>
-  <p>What we found for this printer, and what each is good for. Much older "Photon" material is for the first 2018 Photon and does not fit the Mono 4.</p>
-  <h3>Official</h3>
-  <table class="stack lib"><tbody>
-    <tr><td><b><a href="https://wiki.anycubic.com/en/resin-3d-printer/photon-mono-4">Photon Mono 4 wiki</a></b></td><td>The home page for this printer: manuals in eight languages, firmware, test files and repair guides with pictures.</td></tr>
-    <tr><td><b><a href="https://wiki.anycubic.com/mono4/Photon%20Mono%204-EN-V0.0.5.pdf">User manual, English</a></b></td><td>22 pages. Every screen, levelling and the exposure test.</td></tr>
-    <tr><td><b><a href="https://wiki.anycubic.com/mono4/anycubic_photon_workshop-en-v0.2.0-a.pdf">Photon Workshop manual</a></b></td><td>37 pages. Explains every support setting. Written for version 3, so some buttons have moved.</td></tr>
-    <tr><td><b><a href="https://store.anycubic.com/blogs/news/resin-settings-for-anycubic-3d-printers">Resin settings table</a></b></td><td>The source of the settings on this page. Check it when you buy a new resin.</td></tr>
-    <tr><td><b><a href="https://store.anycubic.com/pages/resin-user-manual">Resin manuals and safety data sheets</a></b></td><td>Print the safety data sheet for each resin you own and keep it in the room.</td></tr>
-  </tbody></table>
-  <h3>Open source tools that read or write .pm4n</h3>
-  <table class="stack lib"><tbody>
-    <tr><td><b><a href="https://github.com/sn4k3/UVtools">sn4k3/UVtools</a></b></td><td>The one to have. Checks, repairs and converts sliced files. Updated on 30 December 2026, AGPL-3.0.</td></tr>
-    <tr><td><b><a href="https://github.com/vvvlladimir/Encrust">vvvlladimir/Encrust</a></b></td><td>New slicer that checks every layer. Also runs in a browser. AGPL-3.0.</td></tr>
-    <tr><td><b><a href="https://github.com/Ainstraf/pcb-expose-dist">Ainstraf/pcb-expose-dist</a></b></td><td>Uses the Mono 4 as a lamp to make circuit boards from Gerber files. Windows, in Russian, early version. MIT.</td></tr>
-    <tr><td><b><a href="https://github.com/BleakyTex/Anycubic-PW0-Converter">BleakyTex/Anycubic-PW0-Converter</a></b></td><td>Turns Gerber, SVG and PNG files into exposure files. Its author tested it on a Mono 4. MIT.</td></tr>
-  </tbody></table>
-  <h3>Useful ideas, not made for this printer</h3>
-  <table class="stack lib"><tbody>
-    <tr><td><b><a href="https://github.com/altLab/photon-resin-calibration">altLab/photon-resin-calibration</a></b></td><td>A good explanation of how to read an exposure test. Its files are for the first Photon.</td></tr>
-    <tr><td><b><a href="https://github.com/Photonsters/anycubic-photon-docs">Photonsters/anycubic-photon-docs</a></b></td><td>Large community archive for the first Photon. Read it for background only.</td></tr>
-    <tr><td><b><a href="https://github.com/connorslade/mslicer">connorslade/mslicer</a></b></td><td>Fast open slicer, but it cannot save files for this printer yet.</td></tr>
-  </tbody></table>
-</div></section>
-
-<section class="band tint" id="videos" data-toc="Videos"><div class="in1">
-  <h2>Watch it done</h2><ul class="vids" id="vids"></ul></div></section>
-
-<section class="band"><div class="in1"><article class="g" id="sources" data-toc="Sources"><h2>Where this comes from</h2><div>
-  <p>Written in our own words from these pages, read on 1 January 2027.</p>
-  <ul>
-    <li><b>Printer:</b> Anycubic's user manual (version 0.0.5), the Mono 4 wiki and the Photon Workshop guides, all linked in the library.</li>
-    <li><b>Where Anycubic disagrees with itself:</b> the manual gives a retract speed of 6 mm/s, its newer table 4 mm/s. We use the slower one. One page gives the print area as 143 × 89 mm, but 9024 × 5120 dots of 0.017 mm make 153 × 87 mm.</li>
-    <li><b>Washing and curing:</b> Anycubic's <a href="https://wiki.anycubic.com/en/resin-3d-printer/common/wash-models">washing guide</a> and <a href="https://store.anycubic.com/blogs/3d-printing-guides/how-long-to-cure-resin-prints">curing guide</a>. Anycubic says that rinse water may go down the drain once its resin has been hardened and filtered out. We follow the stricter university rule.</li>
-    <li><b>Safety:</b> <a href="https://www.cdc.gov/niosh/docs/2024-103/">NIOSH guide to safe 3D printing</a>, and the resin printing sheets of <a href="https://www.torontomu.ca/content/dam/facilities-management-development/environmental-health-safety/docs/sla-printing-safety.pdf">Toronto Metropolitan University</a> and <a href="https://ehs.msu.edu/_assets/docs/chem/sla-fact-sheet.pdf">Michigan State University</a>.</li>
-    <li><b>Print time</b> is worked out from the settings. Real prints take a few minutes more.</li>
-    <li><b>General practice, not from Anycubic:</b> the 15-minute check, 2 mm walls, two drain holes, taking supports off before curing, and not mixing used resin with fresh.</li>
-    <li><b>Not checked:</b> nothing here was tried on our own printer. Where the screen differs, follow the manual, then correct this page.</li>
-  </ul></div></article></div></section>
-</main>
-<footer class="band"><div class="in1"><p>Found a better setting? Add it to <a href="../OUR-SETTINGS.md">our settings list</a>.</p></div></footer>
-<script src="../assets/site.js"></script><script src="photon.js"></script>
-<script>
-videos('vids', [
-  { id: 'EAvjDbHV7Zg', title: 'Photon Mono 4: unboxing and installation', by: 'Anycubic Support', len: 125, date: 'October 2024', views: 34039, likes: 285, why: 'Official, two minutes, your exact printer.' },
-  { id: 'gOSkxIWb46M', title: 'Photon Mono 4: levelling', by: 'Anycubic Support', len: 67, date: 'October 2024', views: 13617, likes: 83, why: 'The real version of the practice above.' },
-  { id: 'ywAq5R4s3gw', title: 'Resin printing for absolute beginners', by: 'VogMan', len: 1315, date: 'October 2024', views: 549995, likes: 14930, why: 'Best first video about resin printing in general.' },
-  { id: 'N61FqgOEwYE', title: '8 dangers of resin printing', by: 'MiniWarGaming', len: 926, date: 'October 2024', views: 153508, likes: 5314, why: 'The best-liked video on this page. Everyone should see it before the first bottle is opened.' },
-  { id: 'UU6tWhV010M', title: 'Resin printing step by step', by: 'Teaching Tech', len: 1429, date: 'May 2022', views: 1239017, likes: 33323, why: 'Older, but very clear on the whole process.' },
-  { id: 'ni2owF2E21M', title: 'Photon Mono 4 review', by: 'FauxHammer', len: 658, date: 'November 2024', views: 139611, likes: 2168, why: 'What this printer does well, and what 10K really changes.' },
-  { id: '_i8aBBy1XwQ', title: 'Lychee Slicer in 20 minutes', by: 'Lychee', len: 1420, date: 'November 2026', views: 39658, likes: 188, why: 'The current version, from its makers.' },
-  { id: 'wRuX5p-A4So', title: 'Moving from Photon Workshop to Lychee', by: 'Lychee', len: 406, date: 'June 2026', views: 13247, likes: 94, why: 'For when you outgrow Photon Workshop.' },
-]);
-</script></body></html>
+  <p class="soft">The best piece has open small holes and standing thin pins. Closed holes: too much light. Missing pins: too little.</p></template>
+<script src="../assets/pics.js"></script><script src="../assets/app.js"></script><script src="content.js"></script><script src="resin.js"></script><script src="../assets/search.js"></script>
+</body></html>

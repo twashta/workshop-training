@@ -1,219 +1,30 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Bambu Lab A1 with AMS</title>
-<meta name="description" content="Set up the Bambu Lab A1 and its AMS, print the first part, choose filament, look after the printer and fix common problems.">
+<meta name="description" content="Picture guide to the Bambu Lab A1 and its AMS: set it up, print, load filament, fix problems and look after it.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/app.css">
 <style>
-#ams{width:100%;display:block;max-height:74vh}.spool{cursor:pointer}.spool.on .turn{animation:turn 5s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}.spool:hover text{fill:#ffd21f}
-#say{font-weight:600;font-size:19px;min-height:2.9em;margin:10px 0 8px}#pick{display:flex;flex-wrap:wrap;gap:8px}#pick button{display:flex;align-items:center;gap:9px;min-height:48px;padding:0 16px 0 10px;border:2px solid #ffffff80;border-radius:999px;background:none;color:#fff;font-weight:600;cursor:pointer}#pick button[aria-pressed=true]{background:#fff;color:#0b4a27;border-color:#fff}#pick i{width:26px;height:26px;border-radius:50%;border:2px solid #0000002e}
-#count{font-size:16px;margin:10px 0 0}
-[data-ams=lite] .box,[data-ams=box] .lite{display:none!important}
-.place{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:36px;align-items:center}.place svg{width:100%;display:block}.place text{font:600 17px var(--f);fill:var(--ink)}
-.leds td:first-child{width:150px}.led{display:flex;gap:9px;padding-top:4px}.led i{width:20px;height:20px;border-radius:50%;background:var(--plain);border:2px solid var(--line)}.led .w{background:light-dark(#fff,#fff);border-color:#14191d;box-shadow:0 0 0 3px #ffd84d}.led .r{background:#e0162f;border-color:#8c0517}
-.chase i{animation:chase 1.6s infinite}.chase i:nth-child(2){animation-delay:.4s}.chase i:nth-child(3){animation-delay:.8s}.chase i:nth-child(4){animation-delay:1.2s}@keyframes chase{0%,24%{background:#fff;border-color:#14191d;box-shadow:0 0 0 3px #ffd84d}25%,100%{background:var(--plain);border-color:var(--line);box-shadow:none}}
-.breathe{animation:breathe 2.4s ease-in-out infinite}@keyframes breathe{50%{opacity:.18}}.twice{animation:twice 2s infinite}@keyframes twice{0%,12%,24%,100%{opacity:.15}6%,18%{opacity:1}}
-.fil td:nth-child(2),.fil td:nth-child(3){white-space:nowrap}
-@media(max-width:900px){.place{grid-template-columns:minmax(0,1fr)}}
-</style></head><body class="a1" data-ams="lite">
-<nav class="top" data-here="bambu-a1" aria-label="Courses"></nav>
-<header class="band hero"><div class="in1">
-  <div><h1>Bambu Lab A1 with AMS</h1>
-    <p>Set it up, load up to four colours and print your first part. The AMS is the unit that feeds and swaps the filament.</p>
-    <div class="btns"><a class="btn w" href="#setup">Start setting up</a><a class="btn" href="#filament">Look up a filament</a><a class="btn" href="#fix">Fix a problem</a></div></div>
-  <div><svg id="ams" viewBox="0 0 760 590" role="img" aria-label="The A1 printer with four spools on its AMS lite"></svg>
-    <p id="say" aria-live="polite">Tap a spool to see how the AMS changes colour.</p>
-    <div id="pick" role="group" aria-label="Choose a spool"></div><p id="count"></p></div>
-</div></header>
-<div class="toc" role="navigation" aria-label="On this page"></div>
-<main>
-
-<section class="band stop"><div class="in1">
-  <h2>Before you switch it on</h2>
-  <ul>
-    <li><b>Check the serial number of an early A1.</b> If the sixth character on the sticker at the back is A, it was <a href="https://www.cpsc.gov/Recalls/2024/Bambu-Lab-Recalls-A1-3D-Printers-Due-to-Electric-Shock-and-Fire-Hazards">recalled in 2024</a>. Its heatbed cable can short and spark. Do not use it. Contact Bambu Lab.</li>
-    <li><b>The nozzle reaches 300 °C and the bed 100 °C.</b> Let them cool before you touch them.</li>
-    <li><b>The bed slides out fast, front and back.</b> Keep hands, sleeves and cables out of its way.</li>
-    <li><b>Print PLA, PETG and TPU.</b> ABS and ASA give off irritating fumes, and the A1 is open.</li>
-    <li><b>Do not build a box around it.</b> Bambu Lab advises against enclosing the A1.</li>
-    <li><b>Air the room.</b> Hot plastic gives off very fine particles, so do not sit right beside a running printer.</li>
-  </ul></div></section>
-
-<section class="band" id="which-ams" data-toc="Your AMS"><div class="in1">
-  <h2>Which AMS do you have?</h2>
-  <p>Choose yours. The steps and tables on this page change to match.</p>
-  <div class="chips" id="which" role="group" aria-label="Type of AMS"><button type="button" data-k="lite">AMS lite: an open stand with four spools</button><button type="button" data-k="box">Box AMS: AMS, AMS 2 Pro or AMS HT</button></div>
-  <div class="lite"><p>This is the one in the A1 Combo. One AMS lite fits each printer, so you get four colours. The spools are open to the air: put filament back in a sealed bag when you finish.</p></div>
-  <div class="box"><p>The A1 needs extra parts for these: the <b>A1 Series AMS Hub</b>, printer firmware <b>01.07.00.00</b> or newer, and Bambu Studio <b>2.3</b> or newer. You can join up to four units. They do not work together with an AMS lite.</p><p>AMS 2 Pro and AMS HT can also dry filament, but only when their own power supply is plugged in.</p></div>
-</div></section>
-
-<section class="band tint" id="place" data-toc="Where to put it"><div class="in1">
-  <h2>Leave more room than you think</h2>
-  <div class="place">
-    <svg viewBox="0 0 560 520" role="img" aria-label="Top view. Leave 195 mm behind the printer and 90 mm in front. With the AMS lite the whole set is 680 mm wide.">
+#ams{width:100%;display:block;max-height:58vh}.spool{cursor:pointer}.spool.on .turn{animation:turn 5s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}.spool:hover text{fill:#ffd21f}
+#say{font-weight:600;font-size:19px;min-height:1.5em;margin:8px 0 12px;max-width:none}#pick{display:flex;flex-wrap:wrap;gap:8px}#pick button{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 16px 0 9px;border:2px solid #ffffff80;border-radius:23px;background:none;color:#fff;font-weight:600;cursor:pointer}#pick button[aria-pressed=true]{background:#fff;color:#0b4a27;border-color:#fff}#pick i{width:26px;height:26px;border-radius:50%;border:2px solid #0000002e}
+.plan{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:20px 46px;align-items:center}.plan svg.map{width:100%;display:block}.plan text{font:600 18px var(--f);fill:var(--ink)}
+@media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.plan svg.map{max-width:430px}}
+</style></head><body class="a1" data-course="bambu-a1" data-ams="lite">
+<header class="hub"><div class="wide"><div class="intro"></div>
+  <div class="demo"><svg id="ams" viewBox="0 0 760 590" role="img" aria-label="The A1 printer with four spools on its AMS lite"></svg>
+    <p id="say" aria-live="polite">Tap a spool to change the colour.</p><div id="pick" role="group" aria-label="Choose a spool"></div></div></div></header>
+<main></main>
+<noscript><p style="padding:20px">This site needs JavaScript.</p></noscript>
+<template id="t-plan"><div class="plan">
+    <svg class="map" viewBox="0 0 560 520" role="img" aria-label="Top view. Leave 195 mm behind the printer and 90 mm in front. With the AMS lite the whole set is 680 mm wide.">
       <rect x="62" y="36" width="279" height="117" fill="#0b7a3e" opacity=".24"/><rect x="62" y="399" width="279" height="54" fill="#0b7a3e" opacity=".24"/>
       <rect x="92" y="153" width="219" height="246" rx="12" fill="light-dark(#dfe5e8,#3a464e)"/><rect x="62" y="214" width="279" height="30" rx="6" fill="light-dark(#9aa7af,#5d6c75)"/><rect x="118" y="238" width="167" height="140" rx="6" fill="#a77a38"/><rect x="186" y="206" width="36" height="52" rx="6" fill="light-dark(#39444b,#dfe5e8)"/><rect x="268" y="356" width="58" height="36" rx="5" fill="#20282c"/>
-      <g class="lite"><rect x="371" y="190" width="99" height="120" rx="12" fill="light-dark(#cfd7db,#4a5861)"/><circle cx="397" cy="224" r="20" fill="#ff4b3e"/><circle cx="444" cy="224" r="20" fill="#f6f8f9"/><circle cx="397" cy="276" r="20" fill="#ffd21f"/><circle cx="444" cy="276" r="20" fill="#2f8dff"/><path d="M341 338h30" stroke="var(--ink)" stroke-width="2"/><path d="M341 330v16M371 330v16" stroke="var(--ink)" stroke-width="2"/><text x="382" y="344">50 mm</text></g>
-      <text x="201" y="90" text-anchor="middle">195 mm free behind</text><text x="201" y="112" text-anchor="middle" font-size="15">the heatbed cable needs it</text><text x="201" y="432" text-anchor="middle">90 mm free in front</text>
+      <g data-only="lite"><rect x="371" y="190" width="99" height="120" rx="12" fill="light-dark(#cfd7db,#4a5861)"/><circle cx="397" cy="224" r="20" fill="#ff4b3e"/><circle cx="444" cy="224" r="20" fill="#f6f8f9"/><circle cx="397" cy="276" r="20" fill="#ffd21f"/><circle cx="444" cy="276" r="20" fill="#2f8dff"/><path d="M341 338h30" stroke="var(--ink)" stroke-width="2"/><path d="M341 330v16M371 330v16" stroke="var(--ink)" stroke-width="2"/><text x="382" y="344">50 mm</text></g>
+      <text x="201" y="102" text-anchor="middle">195 mm free</text><text x="201" y="433" text-anchor="middle">90 mm free</text>
       <path d="M28 36v417M20 36h16M20 453h16" stroke="var(--ink)" stroke-width="2"/><text x="20" y="250" transform="rotate(-90 20 250)" text-anchor="middle">695 mm</text>
-      <g class="lite"><path d="M62 482h408M62 474v16M470 474v16" stroke="var(--ink)" stroke-width="2"/><text x="266" y="508" text-anchor="middle">680 mm with the AMS lite</text></g><g class="box"><path d="M62 482h279M62 474v16M341 474v16" stroke="var(--ink)" stroke-width="2"/><text x="201" y="508" text-anchor="middle">465 mm for the printer</text></g>
-    </svg>
-    <div><p class="lead">The bed moves out of both ends of the printer. If it hits a wall, a cable or a mug, the print is ruined.</p>
-      <ul><li>Use a heavy, steady table. The A1 shakes as it prints.</li><li class="lite">Put the AMS lite 50 mm to the right. Further away, the tubes bend too much and feeding fails.</li><li class="lite">Allow 620 mm of height for the tubes.</li><li class="box">Put the AMS where its tube can run to the printer in one gentle curve.</li><li>Keep it between 10 and 30 °C, away from sun and water.</li><li>Put an empty box on the floor or table below the left end of the cross rail. The waste drops there.</li></ul></div>
-  </div></div></section>
-
-<section class="band" id="setup" data-toc="Set up"><div class="in1">
-  <h2>Put it together</h2>
-  <p>Work with a helper, because the base is heavy. Keep Bambu Lab's <a href="https://wiki.bambulab.com/en/a1/manual/unboxing-a1-combo">assembly pictures</a> open beside you.</p>
-  <ol class="steps">
-    <li><b>Lift it in the right places</b>Hold the plastic base, or the two uprights. Never lift by the bed or by the cross rail.</li>
-    <li><b>Free the moving parts</b>Cut the tie under the bed and the ties around the toolhead. Remove the foam, and any stoppers screwed to the uprights.</li>
-    <li><b>Join base and frame</b>Tilt the base about 45°, pass it through the frame and lower it. Fix it with 12 screws. Slide the bed aside to reach them all.</li>
-    <li><b>Fit the cable box</b>Lay the printer on its back at the edge of the table. Slide the box up until the USB-C plug is fully in, then join the three plugs by colour.</li>
-    <li><b>Fit the purge wiper</b>It slides onto the left end of the cross rail. One screw holds it.</li>
-    <li class="lite"><b>Build the AMS lite</b>Fix it to its stand with four screws. Push on the spool holders, yellow to yellow and green to green.</li>
-    <li class="lite"><b>Connect the four tubes</b>Short tubes go to AMS ports 1 and 2, long tubes to 3 and 4. Push all four firmly into the hub on the toolhead.</li>
-    <li class="lite"><b>Clip and plug in</b>Clip the cable and tubes together so that they cannot sag onto the bed. Plug the 4-pin cable into either socket on the printer.</li>
-    <li class="box"><b>Fit the hub</b>Print the A1 hub bracket first. Snap it onto the motor cover of the cross rail, and slide in the hub with its outlet facing up.</li>
-    <li class="box"><b>Switch the AMS type</b>Unplug an AMS lite if there is one. On the screen open Settings, AMS Options, AMS Type and choose yours. Do this before you connect the new AMS.</li>
-    <li class="box"><b>Connect hub and AMS</b>One tube from the AMS to the hub, one from the hub to the toolhead. The 4-pin cable joins printer and hub. The 6-pin cable joins hub and AMS. Use the cable that came with your AMS.</li>
-    <li><b>Put on the plate and switch on</b>Peel the film off the screen, and off the bed if there is one. Lay the plate flat against its stops.</li>
-    <li><b>Join Wi-Fi and your account</b>Use a 2.4 GHz network, the only kind the A1 can join. Then scan the code on the screen with the Bambu Handy app.</li>
-    <li><b>Let it calibrate</b>It hums, shakes and taps the plate. That is normal. Run this again whenever you move the printer.</li>
-    <li><b>Slide the bed by hand</b>With the power off, push it gently from end to end once. It can be stiff after shipping.</li>
-  </ol></div></section>
-
-<section class="band tint" id="first" data-toc="First print"><div class="in1">
-  <h2>Your first print</h2>
-  <p>Use PLA and a model that is already on the printer. That way, you test the machine and not your settings.</p>
-  <ol class="steps">
-    <li><b>Wash the plate</b>Warm water and plain dish soap, then dry it. Hold it by the edges, because skin oil stops plastic from sticking.</li>
-    <li><b>Load PLA</b>See <a href="#load">loading a spool</a>. Wait until the slot light stops pulsing.</li>
-    <li><b>Pick a model</b>On the screen tap Print Files and choose a small one.</li>
-    <li><b>Switch on the two checks</b>Bed Leveling and Dynamic Flow Calibration. Leave both on for every print.</li>
-    <li><b>Check the colours</b>The screen shows which slot prints each colour. Tap a slot to change it.</li>
-    <li><b>Press Print and watch</b>See the whole first layer go down. Lines should be flat, touching and stuck. If not, stop and wash the plate again.</li>
-    <li><b>Wait until it is cool</b>Then take off the plate and bend it gently. The part pops free. Do not pull parts off a warm plate.</li>
-  </ol>
-  <p style="margin-top:26px">Next, learn to <a href="../bambu-studio/index.html">find and prepare your own models</a>.</p>
-</div></section>
-
-<section class="band"><div class="in1">
-  <article class="g" id="load" data-toc="Load filament"><h2>Load and unload a spool</h2><div>
-    <h3>Load</h3>
-    <ol>
-      <li>Cut the end of the filament at an angle, so that it has a clean point.</li>
-      <li class="lite">Hang the spool so that the filament comes off the <b>bottom</b> and runs straight into the feeder.</li>
-      <li class="lite">Push it in until the feeder grabs it. It pulls in about 40 cm by itself.</li>
-      <li class="box">Put the spool in a slot and push the filament in until the feeder grabs it.</li>
-      <li>Bambu spools are recognised by a chip. For any other brand, tap the slot on the screen, then <b>Edit</b>, and set the type and colour. Otherwise the printer does not know how hot to go.</li>
-    </ol>
-    <h3>Unload</h3>
-    <ol>
-      <li>Tap the slot, then <b>Unload</b>. You must do this yourself if you cancelled a print, or the filament stays in the toolhead.</li>
-      <li>Turn the spool by hand to wind in the filament. If it is stuck, press the release button on the feeder.</li>
-      <li>Push the loose end into a hole in the spool. This one habit prevents most tangles.</li>
-      <li class="lite">Pull the spool off with both hands, not by one side.</li>
-    </ol>
-    <h3>Good to know</h3>
-    <ul>
-      <li class="lite">Put the heaviest spools in slots 2 and 3, the lower ones. The stand is steadier that way.</li>
-      <li class="lite">Spools must be 40 to 68 mm wide, with a hole of 53 to 58 mm.</li>
-      <li>Turn on <b>AMS Filament Backup</b> to let a second spool of the same type and colour take over when one runs out.</li>
-      <li>To print without the AMS, use the outside spool holder and choose the external spool when you send the print.</li>
-    </ul>
-  </div></article>
-
-  <article class="g lite" id="lights" data-toc="AMS lights"><h2>What the AMS lite lights mean</h2><div><table class="leds"><tbody>
-    <tr><td><span class="led chase"><i></i><i></i><i></i><i></i></span></td><td><b>White, running round.</b> All four slots are empty. Normal.</td></tr>
-    <tr><td><span class="led"><i class="w"></i></span></td><td><b>Steady white.</b> Filament is loaded and waiting. You may take it out.</td></tr>
-    <tr><td><span class="led"><i class="w breathe"></i></span></td><td><b>Pulsing white.</b> Busy feeding or reading the chip. Do not pull the filament.</td></tr>
-    <tr><td><span class="led"><i class="r twice"></i></span></td><td><b>Two red flashes.</b> Feeding or pulling back failed. See <a href="#fix">the fixes</a>.</td></tr>
-    <tr><td><span class="led"><i class="r breathe"></i></span></td><td><b>Pulsing red.</b> The print needs this slot, but it is empty. Load a spool.</td></tr>
-    <tr><td><span class="led"><i class="r twice"></i><i class="r twice"></i><i class="r twice"></i><i class="r twice"></i></span></td><td><b>All four red.</b> The printer and the AMS have lost contact. Switch off and push both ends of the 4-pin cable back in.</td></tr>
-  </tbody></table></div></article>
-
-  <article class="g" id="filament" data-toc="Filament"><h2>Which filament, and where it goes</h2><div>
-    <p>Temperatures are Bambu Studio's own presets for the A1 with a 0.4 mm nozzle and the textured plate. Dry any filament that pops, hisses or leaves strings.</p>
-    <table class="stack fil"><thead><tr><th>Filament</th><th>Nozzle</th><th>Plate</th><th class="lite">In the AMS lite?</th><th class="box">In the box AMS?</th><th>Good to know</th></tr></thead><tbody>
-      <tr><td><b>PLA</b> Basic, Matte</td><td>220 °C</td><td>65 °C</td><td class="lite yes">Yes</td><td class="box yes">Yes</td><td>Start here. It softens at about 50 °C, so not for a hot car.</td></tr>
-      <tr><td><b>PLA Silk+</b></td><td>230 °C</td><td>65 °C</td><td class="lite yes">Yes</td><td class="box yes">Yes</td><td>Shiny, for display parts.</td></tr>
-      <tr><td><b>PETG</b> Basic, HF</td><td>245, 240 °C</td><td>70 °C</td><td class="lite yes">Yes</td><td class="box yes">Yes</td><td>Tougher and takes more heat than PLA. Dry it first.</td></tr>
-      <tr><td><b>TPU for AMS</b></td><td>230 °C</td><td>35 °C</td><td class="lite yes">Yes</td><td class="box yes">Yes</td><td>A firmer rubber made for the AMS. Dry it first.</td></tr>
-      <tr><td><b>TPU 95A</b> or softer</td><td>230 °C</td><td>45 °C</td><td class="lite no">No</td><td class="box no">No</td><td>Outside spool only. It jams in the AMS.</td></tr>
-      <tr><td><b>Support for PLA</b></td><td>220 °C</td><td>65 °C</td><td class="lite yes">Yes</td><td class="box yes">Yes</td><td>Use it only where support touches the part. It peels off cleanly.</td></tr>
-      <tr><td><b>PVA</b></td><td>240 °C</td><td>65 °C</td><td class="lite may">Only when dry</td><td class="box may">Only when dry</td><td>Support that dissolves in water. Damp PVA goes soft and jams.</td></tr>
-      <tr><td><b>Bambu PLA-CF</b></td><td>230 °C</td><td>65 °C</td><td class="lite yes">Yes</td><td class="box yes">Yes</td><td>Needs a hardened steel nozzle. Use other brands from the outside spool.</td></tr>
-      <tr><td><b>PLA Wood</b></td><td>220 °C</td><td>65 °C</td><td class="lite no">No</td><td class="box yes">Yes</td><td>Brittle, so it snaps in the AMS lite.</td></tr>
-      <tr><td><b>PETG-CF</b></td><td>255 °C</td><td>70 °C</td><td class="lite no">No</td><td class="box yes">Yes</td><td>Needs a hardened steel nozzle.</td></tr>
-      <tr><td><b>PLA Glow</b></td><td>220 °C</td><td>65 °C</td><td class="lite no">No</td><td class="box no">No</td><td>Wears out the feeder. Needs a hardened steel nozzle.</td></tr>
-      <tr><td><b>ABS, ASA, PC, nylon</b></td><td></td><td></td><td class="lite no">Not on the A1</td><td class="box no">Not on the A1</td><td>They warp and split without a warm, closed chamber. ABS and ASA fumes irritate.</td></tr>
-    </tbody></table>
-  </div></article>
-
-  <article class="g" id="care" data-toc="Look after it"><h2>Look after it</h2><div>
-    <p>Switch off and let it cool first. Two lubricants come in the box. <b>Oil</b> is for the rails. <b>Grease</b> is for the two upright screws, and must never go on the cross rail.</p>
-    <table class="stack"><thead><tr><th>When</th><th>What to do</th></tr></thead><tbody>
-      <tr><td><b>Every print</b></td><td>Check that the plate is clean and that the waste box is not full.</td></tr>
-      <tr><td><b>Every week</b></td><td>Look into both toolhead fans and pick out dust and threads.</td></tr>
-      <tr><td><b>Every month</b></td><td>Wipe the cross rail and the two bed rails, then oil them and slide everything from end to end. Wipe the heater behind the nozzle with alcohol. Do a <a href="https://wiki.bambulab.com/en/a1-mini/troubleshooting/nozzle-clog#cold-pull-a1">cold pull</a> to clean inside the nozzle.</td></tr>
-      <tr><td><b>Every 3 months</b></td><td>Grease the two upright screws. Put a drop of oil on the belt pulleys.</td></tr>
-      <tr><td><b>Every 3 spools</b></td><td>Check the cutter blade. A blunt one causes failed colour changes.</td></tr>
-      <tr><td><b>Every 5 spools</b></td><td>Clean the nozzle and the feeding gear. With carbon fibre, every 2 spools.</td></tr>
-      <tr><td><b>Every 2 months</b></td><td>Replace the white tubes, or sooner if they are scratched inside.</td></tr>
-      <tr><td><b>When the screen asks</b></td><td>Tighten a belt. The printer measures them itself and tells you which one.</td></tr>
-    </tbody></table>
-    <p class="note" style="margin-top:12px">Pictures and videos for each job are in Bambu Lab's <a href="https://wiki.bambulab.com/en/a1/maintenance/basic-maintenance">A1 maintenance guide</a>.</p>
-  </div></article>
-
-  <article class="g" id="fix" data-toc="Fix it"><h2>Problems and fixes</h2><div>
-    <p>Read the message on the screen first. Try these in order, and wear heat-proof gloves near a hot nozzle.</p>
-    <table class="stack"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
-      <tr><td><b>The first layer does not stick</b></td><td>Wash the plate with dish soap. Alcohol only spreads the grease. Turn on Bed Leveling. In Bambu Studio, check that the plate is set to Textured PEI.</td></tr>
-      <tr><td><b>The first layer is squashed or wavy, or the nozzle scrapes</b></td><td>Run Auto Bed Leveling. Check that the clip holding the nozzle is fully closed. If it keeps happening, <a href="https://wiki.bambulab.com/en/a1-mini/troubleshooting/print-issues-troubleshooting">tighten the four small screws behind the heater</a>.</td></tr>
-      <tr><td><b>A ball of plastic is stuck around the nozzle</b></td><td>Stop the print and do not pull. Heat the nozzle to soften the plastic, then follow the <a href="https://wiki.bambulab.com/en/a1-mini/maintenance/hotend_blob">blob cleaning guide</a>. Next time, wash the plate and watch the first layer.</td></tr>
-      <tr><td><b>Nothing comes out, or lines are thin and broken</b></td><td>Heat the nozzle to 250 °C for PLA and push filament through from the Control page. Still blocked? Use the pin from the box, then a <a href="https://wiki.bambulab.com/en/a1-mini/troubleshooting/nozzle-clog#cold-pull-a1">cold pull</a>.</td></tr>
-      <tr><td><b>"Unable to feed filament into the extruder"</b></td><td>Look for a tangle. Cut a clean end and load again. Check that both ends of the tube are pushed right in. Look for a broken piece in the hub on the toolhead.</td></tr>
-      <tr><td><b>"Failed to extrude the filament"</b></td><td>Treat it as a blocked nozzle first. If only one slot fails, clean the feeder gears in that slot.</td></tr>
-      <tr><td><b>"Failed to pull out the filament from the toolhead"</b></td><td>Switch off. Press the cutter lever, hold back the tension lever and pull the filament out by hand. Look for a broken piece in the hub.</td></tr>
-      <tr><td><b>It pauses for a tangle, but there is none</b></td><td>The tubes are bent too sharply. Move the AMS closer and straighten them.</td></tr>
-      <tr><td><b>The AMS does not show on the screen</b></td><td>Check the 4-pin cable, then Settings, AMS Options, AMS Type.</td></tr>
-      <tr><td><b>Waste piles up on the wiper</b></td><td>Switch off and clear it with tweezers. Empty the waste box.</td></tr>
-      <tr><td><b>Corners lift off the plate</b></td><td>Wash the plate, add a brim and keep the printer out of draughts.</td></tr>
-      <tr><td><b>Layers have shifted sideways</b></td><td>The bed hit something, or a part came loose. Clear the space and check the belts when the screen asks.</td></tr>
-      <tr><td><b>Strings, bubbles or popping sounds</b></td><td>The filament is damp. Dry it, and store it sealed.</td></tr>
-      <tr><td><b>The printer does not appear in the app</b></td><td>Join a 2.4 GHz network. Then add the printer with the code under Account on its screen.</td></tr>
-    </tbody></table>
-  </div></article>
-</div></section>
-
-<section class="band tint" id="videos" data-toc="Videos"><div class="in1">
-  <h2>Watch it done</h2>
-  <ul class="vids" id="vids"></ul>
-</div></section>
-
-<section class="band"><div class="in1"><article class="g" id="sources" data-toc="Sources"><h2>Where this comes from</h2><div>
-  <p>Written in our own words from these pages, read on 1 January 2027. Newest A1 firmware then: 01.09.00.00.</p>
-  <ul>
-    <li><b>Bambu Lab Wiki:</b> <a href="https://wiki.bambulab.com/en/a1">everything about the A1</a>, <a href="https://wiki.bambulab.com/en/a1/manual/unboxing-a1-combo">assembly with pictures</a>, <a href="https://wiki.bambulab.com/en/a1/manual/first-print-with-ams-lite">first print</a>, <a href="https://wiki.bambulab.com/en/a1/manual/faq">A1 questions</a>, <a href="https://wiki.bambulab.com/en/ams-lite">AMS lite</a>, <a href="https://wiki.bambulab.com/en/a1/manual/ams-connection-guide">other AMS units on the A1</a>, <a href="https://wiki.bambulab.com/en/general/filament-guide-material-table">filament guide</a>.</li>
-    <li><b>Bambu Studio 2.8.2</b> for the A1 temperature presets.</li>
-    <li><b>Safety:</b> the <a href="https://www.cpsc.gov/Recalls/2024/Bambu-Lab-Recalls-A1-3D-Printers-Due-to-Electric-Shock-and-Fire-Hazards">US recall notice</a> and the <a href="https://www.cdc.gov/niosh/docs/2024-103/">NIOSH guide to safe 3D printing</a>.</li>
-    <li><b>Free course:</b> <a href="https://bambulab.com/en/support/academy">Bambu Lab Academy</a> has a longer course for each printer.</li>
-    <li><b>Not checked:</b> these steps were not tried on our own printer. Where the screen differs, follow the screen, then correct this page.</li>
-  </ul></div></article></div></section>
-</main>
-<footer class="band"><div class="in1"><p>Found a better setting? Add it to <a href="../OUR-SETTINGS.md">our settings list</a>.</p></div></footer>
-<script src="../assets/site.js"></script><script src="a1.js"></script>
-<script>
-videos('vids', [
-  { id: 'VbFgPQ6pIfw', title: 'A1 Combo unboxing guide', by: 'Bambu Lab', len: 368, date: 'November 2025', views: 275165, likes: 1827, why: 'The official assembly video. Keep it open while you build.' },
-  { id: 'Pd6tnFklBk4', title: 'How to unbox and set up an A1 Combo', by: 'Micro Center', len: 868, date: 'May 2025', views: 232777, likes: 2741, why: 'Slower, with someone explaining each step.', at: [[177, 'Assembly'], [480, 'Fitting the AMS'], [629, 'Setting up'], [787, 'First print']] },
-  { id: 'Gjr7RRh7-is', title: 'A1 and AMS lite: the long guide', by: 'Embrace Making', len: 3301, date: 'July 2024', views: 498811, likes: 7275, why: 'One video for the whole journey, from the box to saving filament on colour prints.', at: [[227, 'Assembly'], [819, 'First print'], [2084, 'Flush into an object'], [2360, 'Fewer colour changes']] },
-  { id: 'N2UqfLzeI0I', title: '12 maintenance steps for the A1', by: 'The Edge of Tech', len: 1453, date: 'November 2024', views: 177289, likes: 4962, why: 'The best-rated A1 maintenance video here.' },
-  { id: 'USE-Q4Mz7-o', title: 'A1 maintenance guide', by: 'Planet 3DP', len: 541, date: 'June 2025', views: 128372, likes: 3551, why: 'The same job in nine minutes.' },
-  { id: '-bYwgUPOIq8', title: 'Clean a plastic blob off the A1 nozzle', by: 'Bambu Lab', len: 268, date: 'September 2024', views: 454468, likes: 5122, why: 'Watch this before you touch a blob.' },
-  { id: 'p4GwOSc-OFI', title: 'Connect a box AMS to the A1', by: 'Bambu Lab', len: 241, date: 'October 2025', views: 69736, likes: 233, why: 'Only for AMS, AMS 2 Pro and AMS HT.' },
-]);
-</script></body></html>
+      <g data-only="lite"><path d="M62 482h408M62 474v16M470 474v16" stroke="var(--ink)" stroke-width="2"/><text x="266" y="509" text-anchor="middle">680 mm</text></g><g data-only="box"><path d="M62 482h279M62 474v16M341 474v16" stroke="var(--ink)" stroke-width="2"/><text x="201" y="509" text-anchor="middle">465 mm</text></g>
+    </svg><!--list--></div></template>
+<script src="../assets/pics.js"></script><script src="../assets/app.js"></script><script src="content.js"></script><script src="ams.js"></script><script src="../assets/search.js"></script>
+</body></html>

@@ -37,7 +37,6 @@
     $('blobs').innerHTML = s.blobs.slice(-16).map((c, i) => `<circle cx="${22 + i % 5 * 12 + (i / 5 | 0) % 2 * 5}" cy="${512 - (i / 5 | 0) * 9}" r="7" fill="${COL[c][1]}" stroke="#00000022"/>`).join('');
     svg.querySelectorAll('.spool').forEach((g, i) => g.classList.toggle('on', i === s.slot));
     document.querySelectorAll('#pick button').forEach((b, i) => b.setAttribute('aria-pressed', i === s.slot));
-    $('count').textContent = `${s.changes} colour change${s.changes === 1 ? '' : 's'}, about ${(s.changes * G_PER_CHANGE).toFixed(1)} g of waste`;
   }
   const say = t => $('say').textContent = t;
   const tween = (ms, fn) => new Promise(done => { const id = run; if (calm.matches) { fn(1); draw(); return done(); } const t0 = performance.now(); const f = t => { if (id !== run) return; const k = Math.min(1, Math.max(0, (t - t0) / ms)); fn(k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2); draw(); k < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); });
@@ -49,27 +48,20 @@
     if (s.layers.length >= MAX) { run++; s = start(); }
     s.busy = true; const old = s.slot, [name] = COL[i];
     if (i !== old) {
-      say(`It cuts the ${COL[old][0]} filament inside the toolhead.`); await go('x', PURGE, 500);
-      say(`The AMS pulls ${COL[old][0]} back out of the way.`); await feed(old, 46, 700);
-      s.slot = i; say(`The AMS pushes ${name} up to the toolhead.`); await feed(i, 100, 900);
-      say(`It pushes out the last of the ${COL[old][0]}. This is the waste.`); s.blobs.push(old); await tween(700, () => {});
+      say(`1. It cuts the ${COL[old][0]} filament.`); await go('x', PURGE, 500);
+      say(`2. It pulls ${COL[old][0]} back.`); await feed(old, 46, 700);
+      s.slot = i; say(`3. It pushes ${name} in.`); await feed(i, 100, 900);
+      say(`4. It drops the old colour. Waste so far: ${((s.changes + 1) * G_PER_CHANGE).toFixed(1)} g.`); s.blobs.push(old); await tween(700, () => {});
       s.blobs.push(i); s.changes++; await tween(300, () => {});
-      say(`Now it prints in ${name}.`);
-    } else say(`Same colour again, so there is nothing to change and no waste.`);
+      say(`5. It prints in ${name}.`);
+    } else say(`Same colour again: no waste.`);
     await go('x', HOME + 70, 350);
     for (let n = 0; n < 5; n++) { s.layers.push(i); s.lift = s.layers.length; await go('x', n % 2 ? 320 : 220, 190); }
     await go('x', HOME, 200); s.busy = false;
-    say(s.layers.length >= MAX ? 'Finished. Tap any spool to start a new part.' : `Done. Tap another spool, or ${name} again.`); draw();
+    say(s.layers.length >= MAX ? 'Finished. Tap a spool to start again.' : 'Tap another spool.'); draw();
   }
   $('pick').innerHTML = COL.map(([n, c], i) => `<button type="button" aria-pressed="false" data-s="${i}"><i style="background:${c}"></i>${i + 1} ${n[0].toUpperCase() + n.slice(1)}</button>`).join('');
   $('pick').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) use(+b.dataset.s); });
   svg.addEventListener('click', e => { const g = e.target.closest('.spool'); if (g) use(+g.dataset.s); });
   draw();
-}
-
-/* the switch between AMS lite and box AMS changes the steps and tables below it */
-{
-  const set = k => { document.body.dataset.ams = k; keep.set('ams', k); document.querySelectorAll('#which button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); };
-  $('which').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) set(b.dataset.k); });
-  set(keep.get('ams', 'lite') === 'box' ? 'box' : 'lite');
 }

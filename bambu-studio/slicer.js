@@ -2,7 +2,7 @@
    The part is a drawer knob, 48 mm wide and 34 mm tall. REAL (in knob-times.js) holds the time and weight that
    Bambu Studio itself gave for every combination. Only the picture is simplified: its layers are 6 times too thick. */
 {
-  const HEIGHTS = [0.08, 0.12, 0.16, 0.20, 0.24, 0.28], NAMES = ['Extra Fine', 'Fine', 'Optimal', 'Standard', 'Draft', 'Extra Draft'], WALLS = [2, 3, 4, 6], FILL = [5, 15, 25, 50];
+  const HEIGHTS = [0.08, 0.12, 0.16, 0.20, 0.24, 0.28], WALLS = [2, 3, 4, 6], FILL = [5, 15, 25, 50];
   const KNOB = [[0, 8], [18, 8], [22, 24], [31, 24], [34, 21]], TALL = 34, ZOOM = 6, PX = 9, MID = 330, FLOOR = 400;
   const C = { outer: '#ff7d38', inner: '#ffe64d', fill: '#c9372d', solid: '#a566dd', help: '#35c65c' };
   const s = { up: 'cap', help: false, h: 3, w: 0, f: 1, cut: 100 };
@@ -34,24 +34,22 @@
     }
     const nozzle = s.cut < 100 ? `<path d="M${MID + R[Math.max(0, show - 1)] - 9} ${FLOOR - show * lh * PX - 26}h18v12l-6 12h-6l-6-12z" fill="#d6a04a"/>` : '';
     $('cut').innerHTML = `<rect x="60" y="${FLOOR}" width="540" height="10" rx="2" fill="#b98544"/><path d="M60 ${FLOOR + 10}h540v16H60z" fill="#58645e"/>${o}${nozzle}`;
-    const now = real(), std = real({ up: 'cap', help: false, h: 3, w: 0, f: 1 }), m = Math.round(now.min);
-    $('time').textContent = m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; $('gram').textContent = `${now.g.toFixed(1)} g`; $('layers').textContent = now.n;
-    const dt = Math.round(now.min - std.min), dg = now.g - std.g;
-    $('diff').textContent = !dt && Math.abs(dg) < .05 ? 'This is the starting point. Change something.' : `Against the starting point: ${dt > 0 ? '+' : dt < 0 ? '−' : ''}${Math.abs(dt)} min, ${dg > 0 ? '+' : dg < 0 ? '−' : ''}${Math.abs(dg).toFixed(1)} g.`;
-    $('tip').innerHTML = tip(now, std);
-    for (const [id, v] of [['o-h', `${HEIGHTS[s.h].toFixed(2)} mm ${NAMES[s.h]}`], ['o-w', WALLS[s.w]], ['o-f', FILL[s.f] + '%']]) $(id).textContent = v;
+    const now = real(), m = Math.round(now.min);
+    $('time').textContent = m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; $('gram').textContent = `${now.g.toFixed(1)} g`;
+    $('tip').innerHTML = tip(now);
+    for (const [id, v] of [['o-h', `${HEIGHTS[s.h].toFixed(2)} mm`], ['o-w', WALLS[s.w]], ['o-f', FILL[s.f] + '%']]) $(id).textContent = v;
     document.querySelectorAll('#way button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === s.up));
-    $('help').disabled = s.up === 'cap'; $('help').checked = s.up === 'stem' && s.help; $('helpnote').textContent = s.up === 'cap' ? 'Not needed this way up' : '';
+    $('help').disabled = s.up === 'cap'; $('help').checked = s.up === 'stem' && s.help;
   }
-  function tip(now, std) {
-    if (s.up === 'stem' && !s.help) return '<b>The cap hangs in the air.</b> Its first lines have nothing to lie on, so they sag. Enable support, or turn the part over.';
-    if (s.up === 'stem') { const no = real({ ...s, help: false }); return `<b>Support costs ${Math.round(now.min - no.min)} minutes and ${(now.g - no.g).toFixed(1)} g here,</b> and it leaves marks. Turn the part over and you need none.`; }
-    if (s.f === 3) return '<b>50% infill is rarely worth it.</b> Try 15% with four walls: it is lighter, quicker and strong.';
-    if (s.w >= 2) { const two = real({ ...s, w: 0 }); return `<b>Extra walls are cheap.</b> They add ${(now.g - two.g).toFixed(1)} g and ${Math.max(0, Math.round(now.min - two.min))} min here, and make the part much stronger.`; }
-    if (s.h < 3) return '<b>Thin layers smooth the slope.</b> Look at the steps on the sloping side. You pay with time, not plastic.';
-    if (s.h > 3) return '<b>Thick layers are fast, but the steps show.</b> Fine for jigs and test parts.';
-    if (s.f === 0) return '<b>5% infill saves plastic.</b> The top may dip between the red lines, so add a top layer or two.';
-    return '<b>Flat side down is the best way up.</b> It grips the plate and needs no support.';
+  function tip(now) {
+    if (s.up === 'stem' && !s.help) return '<b>The cap hangs in the air, so it sags.</b> Turn on support, or turn the part over.';
+    if (s.up === 'stem') { const no = real({ ...s, help: false }); return `<b>Support costs ${Math.round(now.min - no.min)} min and ${(now.g - no.g).toFixed(1)} g.</b> Turn the part over and you need none.`; }
+    if (s.f === 3) return '<b>50% infill is rarely worth it.</b> Try 15% and four walls.';
+    if (s.w >= 2) { const two = real({ ...s, w: 0 }); return `<b>Extra walls are cheap.</b> ${(now.g - two.g).toFixed(1)} g and ${Math.max(0, Math.round(now.min - two.min))} min more, and much stronger.`; }
+    if (s.h < 3) return '<b>Thin layers smooth the slope.</b> You pay with time, not plastic.';
+    if (s.h > 3) return '<b>Thick layers are fast, but the steps show.</b>';
+    if (s.f === 0) return '<b>5% infill saves plastic, but the top may dip.</b>';
+    return '<b>Flat side down is best.</b> It grips the plate and needs no support.';
   }
   $('way').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { s.up = b.dataset.k; draw(); } });
   $('help').addEventListener('change', e => { s.help = e.target.checked; draw(); });
