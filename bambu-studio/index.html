@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MakerWorld and Bambu Studio</title>
+<meta name="description" content="Find a model on MakerWorld, prepare it in Bambu Studio and send it to the A1. With a live slicer, a 26-lesson mini course and the best-rated tutorials.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.studio .hero .in1{grid-template:"t p" auto "c p" 1fr/minmax(0,420px) minmax(0,1fr);gap:4px 48px;align-items:start}.ttl{grid-area:t}.pic{grid-area:p}.ctl{grid-area:c}.studio .hero h1{font-size:clamp(34px,4vw,46px)}.studio .hero p{margin:12px 0 18px}
+.ctl{display:grid;gap:14px}.ctl .chips{margin:0}.ctl .chips button{border-color:#ffffff66}.ctl .ck{display:flex;align-items:center;gap:11px;font-weight:600;min-height:44px}.ctl .ck small{font-size:16px;font-weight:400;color:#c9d2cc}.ctl input{accent-color:#ff7d38}
+#cut{width:100%;display:block}.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;margin:4px 0 12px}.key i{display:inline-block;width:20px;height:11px;border-radius:4px;margin-right:7px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;border-top:1px solid #ffffff3d;padding-top:12px}.res b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.1}.res span{color:#c9d2cc}
+.studio .hero #diff{margin:10px 0 2px;font-size:17px;color:#c9d2cc}.studio .hero #tip{margin:0;min-height:3.1em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px 48px}.two h3{margin-top:0}
+.prog{display:flex;align-items:center;gap:14px;margin:0 0 20px}.prog span{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden;max-width:420px}.prog i{display:block;height:100%;background:#ff7d38;width:0}
+.les{list-style:none;padding:0;margin:0 0 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 44px}.les li{max-width:none;margin:0;padding:14px 0 12px;border-top:1px solid var(--line)}.les h4{margin:0 0 5px;font-size:19px;line-height:1.25;display:flex;gap:10px;align-items:center}.les h4 label{flex:1;cursor:pointer}.les input{flex:none}
+.les a{font-weight:600;font-size:16px;white-space:nowrap}.les ul{padding-left:20px;margin:0;list-style:disc}.les ul li{border:0;padding:0;margin-bottom:3px;font-size:16px}.les .done h4 label{color:var(--soft)}
+.pl td:nth-child(2){white-space:nowrap}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 48px;align-items:start}.calc .in{display:grid;gap:14px}.big{font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1.1;display:block}
+@media(max-width:900px){.studio .hero .in1{grid-template:"t" "p" "c"/minmax(0,1fr);gap:10px}.calc{grid-template-columns:minmax(0,1fr)}}
+</style></head><body class="studio">
+<nav class="top" data-here="bambu-studio" aria-label="Courses"></nav>
+<header class="band hero"><div class="in1">
+  <div class="ttl"><h1>MakerWorld and Bambu Studio</h1>
+    <p>Bambu Studio cuts a model into layers for the printer. Change a setting and see what it does to this drawer knob.</p></div>
+  <div class="ctl">
+      <div class="chips" id="way" role="group" aria-label="Which way up"><button type="button" data-k="cap">Flat side down</button><button type="button" data-k="stem">Stem down</button></div>
+      <label class="ck"><input type="checkbox" id="help"> Enable support <small id="helpnote"></small></label>
+      <label class="f" for="r-h"><span>Layer height <output id="o-h"></output></span><input type="range" id="r-h" min="0" max="5" value="3"></label>
+      <label class="f" for="r-w"><span>Wall loops <output id="o-w"></output></span><input type="range" id="r-w" min="0" max="3" value="0"></label>
+      <label class="f" for="r-f"><span>Sparse infill density <output id="o-f"></output></span><input type="range" id="r-f" min="0" max="3" value="1"></label>
+      <label class="f" for="r-cut"><span>Preview slider</span><input type="range" id="r-cut" min="4" max="100" value="100"></label>
+    </div>
+  <div class="pic"><svg id="cut" viewBox="60 84 540 344" role="img" aria-label="The knob cut in half, showing its walls, infill, solid layers and support"></svg>
+    <div class="key"><span><i style="background:#ff7d38"></i>Outer wall</span><span><i style="background:#ffe64d"></i>Inner wall</span><span><i style="background:#c9372d"></i>Infill</span><span><i style="background:#a566dd"></i>Solid layers</span><span><i style="background:#35c65c"></i>Support</span></div>
+    <div class="res"><div><b id="time"></b><span>to print</span></div><div><b id="gram"></b><span>of PLA</span></div><div><b id="layers"></b><span>layers</span></div></div>
+    <p id="diff"></p><p id="tip" aria-live="polite"></p></div>
+</div></header>
+<div class="toc" role="navigation" aria-label="On this page"></div>
+<main>
+
+<section class="band" id="path" data-toc="Seven steps"><div class="in1">
+  <h2>From idea to printer in seven steps</h2>
+  <ol class="steps">
+    <li><b>Find a model</b>In Bambu Studio, open <b style="display:inline;font-size:inherit">Online Models</b>. This is MakerWorld inside the program.</li>
+    <li><b>Check the print profile</b>Is it for the A1? Does it need an AMS? Read the stars, the photos and the print time.</li>
+    <li><b>Open it in Bambu Studio</b>This brings the designer's settings with it. An STL file brings only the shape.</li>
+    <li><b>Check three boxes on the left</b>Printer: Bambu Lab A1, 0.4 nozzle. Plate: Textured PEI. Filament: press the sync button to copy what is in the AMS.</li>
+    <li><b>Press Slice plate</b>Drag the slider on the right from bottom to top. Nothing should start in mid-air.</li>
+    <li><b>Press Print plate</b>Match each colour to its AMS slot. Leave Bed Leveling and Flow Dynamics Calibration on.</li>
+    <li><b>Watch the first layer</b>The Device page shows the camera, and has the pause and stop buttons.</li>
+  </ol></div></section>
+
+<section class="band tint" id="makerworld" data-toc="MakerWorld"><div class="in1">
+  <h2>Get more from MakerWorld</h2>
+  <div class="two">
+    <div><h3>Choose a model that will work</h3><ul><li>One model can have several profiles. Filter for your printer, then pick the one with good ratings and real photos.</li><li>Read the low ratings first. They tell you what goes wrong.</li><li>Read the description. Some models need magnets, screws or a special setting.</li><li>No AMS? Look for a profile that puts each colour on its own plate.</li></ul></div>
+    <div><h3>Make simple things without CAD</h3><ul><li><b>MakerLab</b> builds keychains, signs, desk organisers and puzzles from a picture or a few numbers.</li><li><b>Collections</b> keep models that you want to print again. Make one for the workshop.</li><li><b>On a phone,</b> the Bambu Handy app can print a profile directly. Use it for finished profiles, not for changing settings.</li></ul></div>
+    <div><h3>Selling what you print?</h3><p>Models are free for <b>personal</b> use. To sell prints, you need the designer's commercial licence. Many designers sell one as a <a href="https://blog.bambulab.com/empowering-our-creators-with-new-commercial-license-membership">monthly membership</a>. Check the licence on the model page before you quote a customer, and keep a copy of it.</p></div>
+  </div></div></section>
+
+<section class="band" id="course" data-toc="Mini course"><div class="in1">
+  <h2>The whole course in bullets</h2>
+  <p>Bambu Lab's <a href="https://www.youtube.com/playlist?list=PLFUVS59deIm2mawl3Zjk1XI9yp7H7955J">official video series</a> has 29 parts. These are the 26 that teach the program, cut down to what you need to remember. Watch one when a line is not clear. Ticks are saved on this device.</p>
+  <div class="prog"><b id="ptext"></b><span><i id="pbar"></i></span></div>
+  <div id="lessons"></div>
+</div></section>
+
+<section class="band tint" id="settings" data-toc="Which setting"><div class="in1">
+  <h2>Which setting do I change?</h2>
+  <p>Start from the preset <b>0.20mm Standard</b> and change one thing at a time. The first number is what the A1 preset uses.</p>
+  <table class="stack"><thead><tr><th>You want</th><th>Change this</th><th>Tab</th><th>From, to</th></tr></thead><tbody>
+    <tr><td><b>A stronger part</b></td><td>Wall loops</td><td>Strength</td><td>2 to 4. Or choose the preset 0.20mm Strength, with 6 walls and 25% infill.</td></tr>
+    <tr><td><b>Smoother curves</b></td><td>The layer height preset</td><td>Process list</td><td>0.20 to 0.12 mm. Use Variable layer height if only one area is curved.</td></tr>
+    <tr><td><b>Cleaner sides</b></td><td>A High Quality preset</td><td>Process list</td><td>The outer wall slows from 200 to 60 mm/s.</td></tr>
+    <tr><td><b>A hidden seam</b></td><td>Seam position</td><td>Quality</td><td>Aligned to Back. Then turn the part so that its back faces away.</td></tr>
+    <tr><td><b>A smooth flat top</b></td><td>Ironing type</td><td>Quality</td><td>No ironing to Top surfaces. It takes longer.</td></tr>
+    <tr><td><b>No dips in the top</b></td><td>Top shell layers</td><td>Strength</td><td>5 to 7.</td></tr>
+    <tr><td><b>A faster print</b></td><td>The layer height preset</td><td>Process list</td><td>0.20 to 0.28 mm.</td></tr>
+    <tr><td><b>To hold down a small or tall part</b></td><td>Brim type</td><td>Others</td><td>Auto to Outer brim only, 5 to 8 mm wide.</td></tr>
+    <tr><td><b>Less support to remove</b></td><td>On build plate only</td><td>Support</td><td>Off to on. Support then never stands on the part itself.</td></tr>
+    <tr><td><b>A clean underside</b></td><td>Support/raft interface</td><td>Support</td><td>Choose Support for PLA there, with Top Z distance 0.2 to 0.</td></tr>
+    <tr><td><b>To drop in a magnet or a nut</b></td><td>Add Pause</td><td>Preview</td><td>Right-click the layer slider at the height where the hole closes.</td></tr>
+  </tbody></table></div></section>
+
+<section class="band" id="waste" data-toc="Colour waste"><div class="in1">
+  <h2>Print several at once and waste less</h2>
+  <p>Each colour change pushes out some filament. The number of changes depends on the layers, not on how many parts share the plate.</p>
+  <div class="calc"><div class="in">
+    <label class="f" for="w-l"><span>Layers with more than one colour <output id="w-lo"></output></span><input type="range" id="w-l" min="5" max="400" step="5" value="100"></label>
+    <label class="f" for="w-c"><span>Colours in each of those layers <output id="w-co"></output></span><input type="range" id="w-c" min="2" max="4" value="3"></label>
+    <label class="f" for="w-n"><span>Copies on the plate <output id="w-no"></output></span><input type="range" id="w-n" min="1" max="20" value="1"></label>
+  </div><div><span class="big" id="w-each"></span><p id="w-all" style="margin-top:8px"></p><p class="note">A guide only, from one Bambu Lab example: 153 changes flushed 83 g. Dark to light needs more, light to dark less. Bambu Studio shows the real figure after slicing.</p></div></div>
+  <ul style="margin-top:22px"><li>Try the part lying on its side. Fewer layers mean fewer changes: almost 80% fewer in one Bambu Lab example. If the colours already sit one above the other, leave it upright.</li><li>Choose thicker layers. From 0.20 to 0.28 mm saved about a quarter.</li><li>Turn on <b>Flush into objects' infill</b> on the Others tab when the part has dark or thick walls.</li><li>In <b>Flushing volumes</b>, try a multiplier of 0.9 on a test part first.</li></ul>
+</div></section>
+
+<section class="band tint" id="best" data-toc="Best tutorials"><div class="in1">
+  <h2>The best tutorials on YouTube</h2>
+  <p>YouTube hides dislikes, so there is no true rating. We compared views, likes per 100 views and age on 1 January 2027. The program changes often, so a recent video beats an older favourite.</p>
+  <h3>Start with one of these</h3><ul class="vids" id="v1"></ul>
+  <h3>Then go deeper on one topic</h3><ul class="vids" id="v2"></ul>
+  <h3>Whole playlists</h3>
+  <table class="stack pl"><thead><tr><th>Playlist</th><th>Videos</th><th>Good for</th></tr></thead><tbody>
+    <tr><td><a href="https://www.youtube.com/playlist?list=PLFUVS59deIm2mawl3Zjk1XI9yp7H7955J">Bambu Studio Tutorial</a>, Bambu Lab</td><td>29</td><td>Short and official. It is the course above.</td></tr>
+    <tr><td><a href="https://www.youtube.com/playlist?list=PLv65CP2QM2rGiBuViRXCO928NxHxQHxnc">Bambu Slicer Tutorials</a>, ItsMeaDMaDe</td><td>25</td><td>Long lessons on each tab. Take the 2026 ones, near the end of the list.</td></tr>
+    <tr><td><a href="https://www.youtube.com/playlist?list=PL8yhibMPQ_mQ8qeC6oF8CUEXJhWWp9cfC">Bambu Studio Tutorials</a>, Planet 3DP</td><td>54</td><td>One small trick per video: text, magnets, smooth tops.</td></tr>
+    <tr><td><a href="https://www.youtube.com/playlist?list=PLFUVS59deIm1C_kDHfrF1pt4ENeg14dvs">Tips for Better 3D Prints</a>, Bambu Lab</td><td>18</td><td>MakerLab tools, seams and warping.</td></tr>
+  </tbody></table></div></section>
+
+<section class="band"><div class="in1">
+  <article class="g" id="keys" data-toc="Shortcuts"><h2>Shortcuts worth learning</h2><div><table><thead><tr><th>To do this</th><th>Mac</th><th>Windows</th></tr></thead><tbody>
+    <tr><td>Slice the plate</td><td><kbd>⌘ R</kbd></td><td><kbd>Ctrl R</kbd></td></tr>
+    <tr><td>Print the plate</td><td><kbd>⌘ ⇧ G</kbd></td><td><kbd>Ctrl Shift G</kbd></td></tr>
+    <tr><td>Bring in a model</td><td><kbd>⌘ I</kbd></td><td><kbd>Ctrl I</kbd></td></tr>
+    <tr><td>Undo</td><td><kbd>⌘ Z</kbd></td><td><kbd>Ctrl Z</kbd></td></tr>
+    <tr><td>Lay a face on the plate</td><td><kbd>F</kbd></td><td><kbd>F</kbd></td></tr>
+    <tr><td>Arrange everything</td><td><kbd>A</kbd></td><td><kbd>A</kbd></td></tr>
+    <tr><td>Move, rotate, scale, cut</td><td><kbd>M</kbd> <kbd>R</kbd> <kbd>S</kbd> <kbd>C</kbd></td><td><kbd>M</kbd> <kbd>R</kbd> <kbd>S</kbd> <kbd>C</kbd></td></tr>
+    <tr><td>Give the part filament 1 to 9</td><td><kbd>1</kbd> to <kbd>9</kbd></td><td><kbd>1</kbd> to <kbd>9</kbd></td></tr>
+    <tr><td>Look around</td><td colspan="2">Left drag turns, right drag slides, wheel zooms</td></tr>
+  </tbody></table></div></article>
+
+  <article class="g" id="fix" data-toc="Fix it"><h2>Problems and fixes</h2><div><table class="stack"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
+    <tr><td><b>The printer is missing or offline</b></td><td>Switch it on and check its Wi-Fi. Sign in to Bambu Studio with the account that the printer uses.</td></tr>
+    <tr><td><b>A MakerWorld file opens for another printer</b></td><td>Choose Bambu Lab A1 in the Printer list, then slice again and check the preview.</td></tr>
+    <tr><td><b>An AMS slot shows a question mark</b></td><td>The spool has no chip. Set its type and colour on the Device page.</td></tr>
+    <tr><td><b>The colours are wrong</b></td><td>Press the sync button next to Filament. Then check each slot again in the Print plate window.</td></tr>
+    <tr><td><b>A warning about floating regions</b></td><td>Part of the model starts in mid-air. Turn it over, or enable support.</td></tr>
+    <tr><td><b>"Bed temperature" or plate type error</b></td><td>The chosen plate does not suit the filament. For the A1, choose Textured PEI Plate.</td></tr>
+    <tr><td><b>Slicing is not possible</b></td><td>A part is over the edge of the plate. Press <kbd>A</kbd> to arrange.</td></tr>
+    <tr><td><b>"Failed to get network plugin"</b></td><td>Close every Bambu Studio window and check the internet. Then follow <a href="https://wiki.bambulab.com/en/software/bambu-studio/failed-to-get-network-plugin">these steps</a>.</td></tr>
+    <tr><td><b>The part is good, but the print is poor</b></td><td>That is the printer, not the program. See <a href="../bambu-a1/index.html#fix">A1 fixes</a>.</td></tr>
+  </tbody></table></div></article>
+
+  <article class="g" id="sources" data-toc="Sources"><h2>Where this comes from</h2><div><ul>
+    <li><b>Live slicer:</b> we sliced this knob 288 times with Bambu Studio 2.8.2 and its A1 presets in PLA Basic, once for each choice. Times and weights are its results. In the drawing, layers are six times too thick.</li>
+    <li><b>Course bullets:</b> written in our own words after reading the transcript of each official video.</li>
+    <li><b>Defaults and labels:</b> Bambu Studio 2.8.2. The newest version on 1 January 2027 was 2.9.2, so small details may have moved.</li>
+    <li><b>Reference:</b> the <a href="https://wiki.bambulab.com/en/studio-handy">Bambu Studio wiki</a>, with pages on <a href="https://wiki.bambulab.com/en/software/bambu-studio/support">support</a>, <a href="https://wiki.bambulab.com/en/software/bambu-studio/Seam">seams</a>, <a href="https://wiki.bambulab.com/en/software/bambu-studio/multi-color-printing">colour printing</a> and <a href="https://wiki.bambulab.com/en/software/bambu-studio/reduce-wasting-during-filament-change">less waste</a>. Also <a href="https://wiki.bambulab.com/en/makerworld">MakerWorld guides</a>.</li>
+  </ul></div></article>
+</div></section>
+</main>
+<footer class="band"><div class="in1"><p>Found a better setting? Add it to <a href="../OUR-SETTINGS.md">our settings list</a>.</p></div></footer>
+<script src="../assets/site.js"></script><script src="knob-times.js"></script><script src="slicer.js"></script>
+<script>
+/* ---- the mini course. To change a lesson, edit its line here. len is in seconds ---- */
+const LESSONS = [
+  ['Get ready', [
+    { id: '8TQCRVS72Us', len: 176, t: 'Tour of the program', b: ['Left panel: printer, plate, filament and settings. Top bar: move, rotate, scale, cut and paint.', 'The order is always the same: prepare, slice, preview, print.'] },
+    { id: 'AdHUVQiVeDI', len: 108, t: 'Sign in and choose the printer', b: ['Use the same account as the printer.', 'Choose the plate that is really on the printer. The wrong one makes parts come loose.'] },
+    { id: 'LDrCjCPYbhE', len: 108, t: 'Bring in a model', b: ['3MF keeps colours and settings. STL is only the shape. STEP comes from CAD.', 'Drag the file onto the plate. Then use Lay on face and Arrange.'] }]],
+  ['Prepare the model', [
+    { id: '3MYKsbd7k0c', len: 102, t: 'Overhangs and big models', b: ['Slopes of up to 45° from upright usually print without support.', 'Too big for the plate? Split it with the Cut tool and join it later.'] },
+    { id: 'KcMBajgOzS0', len: 115, t: 'Which way up', b: ['Turn it, slice it, compare time and weight. Repeat until it is lowest.', 'Fine detail looks best on upright sides, not on top.'] },
+    { id: '4W4vczKsiX8', len: 82, t: 'Match the filament', b: ['The sync button copies what is in the AMS.', 'For other brands, start from the Generic preset of the same type.'] },
+    { id: 'lQ4ySwPQeY4', len: 103, t: 'Paint a model', b: ['The fill tool colours whole surfaces and does most of the work.', 'Ten copies need the same number of colour changes as one.'] },
+    { id: '3tft_Ahkd_w', len: 72, t: 'Use more than one plate', b: ['Put each colour on its own plate, then glue the parts.', 'Plates in one colour need no changes: faster, and no waste.'] }]],
+  ['Choose settings', [
+    { id: 'ZH9xqdQYXsI', len: 98, t: 'Layer height and seams', b: ['Not sure? Use 0.16 or 0.20 mm.', 'The seam is where each loop starts. Put it at the back or on a corner.'] },
+    { id: 'FRLympzHsWY', len: 103, t: 'Walls and infill', b: ['More wall loops make a part stronger and more watertight.', '15% infill is enough for most parts.'] },
+    { id: '1QJ2UKDamzc', len: 116, t: 'Support', b: ['Tree support uses less plastic and comes off more easily.', 'Threshold angle is 30°. A larger number adds more support.'] },
+    { id: 'EHZtnnQLtGs', len: 128, t: 'Brim, vase and prime tower', b: ['A brim is a thin skirt joined to the part. It stops small and tall parts from coming loose.', 'Leave the prime tower on for colour prints.'] }]],
+  ['Print', [
+    { id: 'DWna4Mwjs5c', len: 91, t: 'Read the preview', b: ['Each colour is a type of line, as in the picture above.', 'Check time and weight before you commit.'] },
+    { id: 'pnd1CZ-Dp34', len: 92, t: 'Send the print', b: ['Check which slot feeds each colour.', 'To print from the outside spool, choose it here instead of an AMS slot.'] },
+    { id: 'SZCWxYeMZro', len: 109, t: 'While it prints', b: ['The Device page shows the camera, pause and stop.', 'One failed part on a full plate? Skip it and let the rest finish.'] }]],
+  ['Extra tricks', [
+    { id: '64XqrvvzS_c', len: 90, t: 'Paint support', b: ['Left-click adds support, right-click blocks it. Add a support enforcer to steady a tall, thin part.'] },
+    { id: 'QxUfxbDBaLg', len: 76, t: 'Neater painting', b: ['Fill with edge detection on, then off for what is left. Gap fill cleans the joins.'] },
+    { id: 'JKcnYxyKlWw', len: 76, t: 'Hide the seam', b: ['Paint the seam where nobody looks. Fuzzy skin hides small faults.'] },
+    { id: 'ASToRrp07ZE', len: 93, t: 'Variable layer height', b: ['Thin layers on the curves, thick layers on straight sides.'] },
+    { id: 'NfGk_Q3wDLA', len: 90, t: 'Modifiers', b: ['Change settings in one area only, such as more infill around a screw hole.'] },
+    { id: 'DF02C93pSRo', len: 63, t: 'Settings for one part', b: ['Switch from Global to Objects, then select the part.'] },
+    { id: 'nl02lc_EE2o', len: 62, t: 'How many walls', b: ['1 or 2 for display, 3 or 4 for normal use, 5 or more for strength.'] },
+    { id: 'y6IbY-Fp9bM', len: 82, t: 'Which infill', b: ['Grid or honeycomb for display. Gyroid or cubic for parts under load.'] },
+    { id: 'BOn04D-kG7o', len: 73, t: 'Skirt, brim or raft', b: ['Skirt starts the flow, brim holds the edge, raft lifts the whole part.'] },
+    { id: 'HgwyAYLVvks', len: 64, t: 'Mesh boolean', b: ['Join two shapes, or cut one with the other.'] },
+    { id: 'xPiv3Vmz2AU', len: 68, t: 'Assembly view', b: ['See how a STEP model fits together, and pull it apart.'] }]],
+];
+{
+  const all = LESSONS.flatMap(g => g[1]), done = new Set(keep.get('lessons', [])), secs = l => l.reduce((a, x) => a + x.len, 0);
+  $('lessons').innerHTML = LESSONS.map(([g, list]) => `<h3>${g} <span class="note">(${Math.round(secs(list) / 60)} min of video)</span></h3><ol class="les">${list.map(l => `<li data-id="${l.id}"><h4><input type="checkbox" id="l-${l.id}"><label for="l-${l.id}">${esc(l.t)}</label><a href="${watch(l.id)}" data-yt="${l.id}" target="_blank" rel="noopener">Watch ${clock(l.len)}</a></h4><ul>${l.b.map(b => `<li>${esc(b)}</li>`).join('')}</ul></li>`).join('')}</ol>`).join('');
+  const show = () => { all.forEach(l => { const li = document.querySelector(`[data-id="${l.id}"]`); li.classList.toggle('done', done.has(l.id)); li.querySelector('input').checked = done.has(l.id); }); const n = all.filter(l => done.has(l.id)).length; $('ptext').textContent = `${n} of ${all.length} done`; $('pbar').style.width = n / all.length * 100 + '%'; };
+  $('lessons').addEventListener('change', e => { const id = e.target.id.slice(2); e.target.checked ? done.add(id) : done.delete(id); keep.set('lessons', [...done]); show(); });
+  $('lessons').addEventListener('click', e => { const li = e.target.closest('[data-id]'); if (li) play(e, li); });
+  show();
+
+  const calc = () => { const l = +$('w-l').value, c = +$('w-c').value, n = +$('w-n').value, ch = l * (c - 1), g = ch * 83 / 153, r = x => x < 10 ? x.toFixed(1) : Math.round(x);
+    $('w-lo').textContent = l; $('w-co').textContent = c; $('w-no').textContent = n; $('w-each').textContent = `About ${r(g / n)} g of waste per part`;
+    $('w-all').textContent = `${ch} colour changes, ${r(g)} g in total. That is the same for 1 copy or ${n > 1 ? n : 'for 10'}.`; };
+  ['w-l', 'w-c', 'w-n'].forEach(i => $(i).addEventListener('input', calc)); calc();
+}
+videos('v1', [
+  { id: 'Tc6xLuijLBg', title: 'The only Bambu Studio tutorial you need', by: '3D Print Dood', len: 1461, date: 'August 2025', views: 913665, likes: 15396, why: 'Best first video. Short, slow and made with an A1. The most watched of the recent ones.', at: [[155, 'MakerWorld'], [600, 'Resize'], [975, 'Support'], [1260, 'AMS colours'], [1380, 'Send']] },
+  { id: 'nFRblzA0zdQ', title: 'Bambu Studio basics, updated', by: 'The 3D Print Zone', len: 2389, date: 'December 2026', views: 98477, likes: 1673, why: 'Best for the current version. A full walk from MakerWorld to the finished print.', at: [[113, 'MakerWorld'], [491, 'Filament and AMS'], [1136, 'Preview'], [1262, 'Strength'], [1506, 'Support'], [2222, 'Send']] },
+  { id: '1xwXTOfEuQE', title: 'How to use Bambu Studio: complete tutorial', by: 'Planet 3DP', len: 4242, date: 'June 2024', views: 396160, likes: 10233, why: 'The best-liked full tutorial. It explains why each setting exists. Some screens have changed since.', at: [[754, 'Toolbar'], [1357, 'How slicing works'], [1877, 'All settings'], [3984, 'Device page']] },
+]);
+videos('v2', [
+  { id: 'VtpOu0Mh_Is', title: '10 tips for A1 and A1 mini beginners', by: 'Lukas Engstrom', len: 947, date: 'April 2025', views: 226382, likes: 7342, why: 'The best-liked video on this page, and it is about your printer.' },
+  { id: 'd9D-GwkoJ_w', title: '10 settings I wish I knew sooner', by: 'ItsMeaDMaDe', len: 972, date: 'December 2026', views: 112068, likes: 1702, why: 'When to change each setting, with one small box as the example.', at: [[130, 'Walls'], [306, 'Infill'], [450, 'Support'], [684, 'Temperature']] },
+  { id: 'dhQ1ZQDUT30', title: '5 easy settings for smoother prints', by: 'Planet 3DP', len: 591, date: 'December 2025', views: 459651, likes: 13528, why: 'For surface quality.' },
+  { id: 'iPpbWlqdSAg', title: 'How to do multi-colour printing', by: 'The 3D Print Zone', len: 852, date: 'January 2026', views: 75203, likes: 2320, why: 'For colour work with the AMS.' },
+  { id: 'yqZUSNsubB8', title: 'Support that comes off easily', by: 'Kennedy DIY', len: 354, date: 'July 2025', views: 194628, likes: 4232, why: 'Six minutes that save a lot of sanding.' },
+  { id: 'Tf5_wo26Zdw', title: '5 MakerWorld features beginners miss', by: 'Navy Viking', len: 766, date: 'October 2026', views: 82661, likes: 1213, why: 'Profiles, one-click opening, points and collections.', at: [[88, 'Profiles'], [217, 'Open in Bambu Studio'], [526, 'Collections']] },
+]);
+</script></body></html>

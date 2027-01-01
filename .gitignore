@@ -1,0 +1,18 @@
+# Mac clutter
+.DS_Store
+
+# Never add programs, archives or supplier files. They can hold logins, and they are not ours to share.
+*.exe
+*.msi
+*.dll
+*.dmg
+*.pkg
+*.zip
+*.rar
+*.7z
+*.ini
+
+# Printer files belong with the job, not here
+*.gcode
+*.3mf
+*.pm4n

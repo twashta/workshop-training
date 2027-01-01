@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Workshop training</title>
+<meta name="description" content="Short courses for our workshop machines: the Cutmachine laser, the Bambu Lab A1, Bambu Studio and the Anycubic Photon Mono 4.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.open{background:#fff;color:#14191d;padding:clamp(26px,4vw,48px) max(5vw,16px)}.open p{font-size:20px;margin:10px 0 0}
+#bench{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#bench a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:min(58vh,540px);padding:28px 24px 0;text-decoration:none;background:var(--c);color:var(--o);position:relative;overflow:hidden}
+#bench h2{font-size:clamp(25px,2.3vw,33px);margin:0 0 8px}#bench p{margin:0;font-size:18px;line-height:1.35}#bench p+p{margin-top:8px;font-weight:600}
+#bench svg{display:block;width:118%;margin:0 -9% -7%;transition:transform .25s}#bench a:hover svg{transform:translateY(-8px)}#bench a:hover h2{text-decoration:underline;text-underline-offset:5px}
+#bench a:focus-visible{outline-offset:-6px;outline-color:#fff}
+@media(min-width:601px){.pick td:first-child{width:38%}}
+@media(max-width:1000px){#bench{grid-template-columns:repeat(2,minmax(0,1fr))}#bench a{min-height:440px}}
+@media(max-width:560px){#bench{grid-template-columns:minmax(0,1fr)}#bench a{min-height:0;flex-direction:row;align-items:flex-end;padding:20px 16px 0}#bench a>div{align-self:center;padding-bottom:20px;flex:1}#bench svg{width:44%;flex:none;margin:0 -12px -14px 0}}
+</style></head><body class="home">
+<nav class="top" data-here="home" aria-label="Courses"></nav>
+<main>
+<header class="open"><div class="in1"><h1>Workshop training</h1><p>Four short courses for our machines. Open the one you will use today.</p></div></header>
+<div id="bench"></div>
+
+<section class="band"><div class="in1">
+  <h2>Which machine do I need?</h2>
+  <table class="stack pick"><thead><tr><th>You want to make</th><th>Use</th><th>Because</th></tr></thead><tbody>
+    <tr><td><b>A phone film or skin</b></td><td><a href="cutmachine/index.html">Cutmachine</a></td><td>It cuts thin sheet quickly and cleanly.</td></tr>
+    <tr><td><b>A bracket, box, jig or holder</b></td><td><a href="bambu-a1/index.html">Bambu Lab A1</a></td><td>Parts are strong, up to 256 mm each way, and ready to use when they cool.</td></tr>
+    <tr><td><b>Something in several colours</b></td><td><a href="bambu-a1/index.html">Bambu Lab A1</a></td><td>The AMS changes between four colours by itself.</td></tr>
+    <tr><td><b>A miniature, master or part with very fine detail</b></td><td><a href="photon-mono-4/index.html">Photon Mono 4</a></td><td>Each dot is 0.017 mm wide. Parts stay under 153 × 87 × 165 mm.</td></tr>
+    <tr><td><b>A part that must bend or take heat</b></td><td><a href="bambu-a1/index.html#filament">Bambu Lab A1</a></td><td>TPU bends. PETG takes more heat than PLA.</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band stop"><div class="in1">
+  <h2>Rules for every machine</h2>
+  <ul>
+    <li><b>Finish its course first.</b> Each one starts with a red safety box. Read that box even if you skip the rest.</li>
+    <li><b>Know how to cut the power.</b> Find the switch before you start a job.</li>
+    <li><b>Stay for the start.</b> Most failures show in the first minutes. Never leave the laser at all.</li>
+    <li><b>Keep the air moving.</b> The laser and the resin printer need real ventilation, not just a big room.</li>
+    <li><b>If something smells, smokes or grinds,</b> stop it, switch it off and tell someone.</li>
+    <li><b>Write down what worked.</b> Add it to <a href="OUR-SETTINGS.md">our settings list</a>, so that the next person does not start from zero.</li>
+  </ul></div></section>
+
+<section class="band"><div class="in1">
+  <h2>The two 3D printers side by side</h2>
+  <table class="stack"><thead><tr><th></th><th>Bambu Lab A1</th><th>Photon Mono 4</th></tr></thead><tbody>
+    <tr><td><b>Makes parts from</b></td><td>Plastic filament on a spool</td><td>Liquid resin, hardened by UV light</td></tr>
+    <tr><td><b>Largest part</b></td><td>256 × 256 × 256 mm</td><td>153 × 87 × 165 mm</td></tr>
+    <tr><td><b>Usual layer</b></td><td>0.20 mm</td><td>0.05 mm</td></tr>
+    <tr><td><b>After printing</b></td><td>Let it cool, then lift it off</td><td>Wash, dry, then cure under UV light</td></tr>
+    <tr><td><b>Main danger</b></td><td>Hot nozzle and a bed that moves fast</td><td>Uncured resin on skin, and flammable alcohol</td></tr>
+    <tr><td><b>Gloves</b></td><td>Only for work on a hot nozzle</td><td>Nitrile gloves every time, until the part is cured</td></tr>
+  </tbody></table>
+</div></section>
+</main>
+<footer class="band"><div class="in1"><p>To change these pages or add a machine, see <a href="README.md">README.md</a>.</p></div></footer>
+<script src="assets/site.js"></script><script src="assets/machines.js"></script>
+<script>
+$('bench').innerHTML = COURSES.map(c => `<a href="${c.dir}/index.html" style="--c:${c.field || c.color};--o:${c.on}"><div><h2>${esc(c.title)}</h2><p>${esc(c.does)}</p><p>${esc(c.learn)}</p></div>${art(c.art)}</a>`).join('');
+</script></body></html>
